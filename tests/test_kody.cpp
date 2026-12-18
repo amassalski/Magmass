@@ -2,6 +2,7 @@
 #include "Eksport/DrukujEtykiety.h"
 #include "Eksport/EtykietyZPL.h"
 #include "Narzedzia/KodKreskowy.h"
+#include "Narzedzia/KodSerwisu.h"
 
 #include <cstdlib>
 #include <iostream>
@@ -286,6 +287,34 @@ int main() {
         const std::string pr = zplProbny(u);
         CHECK(pr.find("^GB") != std::string::npos && pr.find("80 x 50 mm") != std::string::npos);
         CHECK(pr.find("^XA") == 0 && pr.find("^XZ") != std::string::npos);
+    }
+
+    // --- kod naklejki serwisowej: polecenie otwierające wpis serwisowy
+    {
+        CHECK(KodSerwisu::tekstKodu(123) == "MMS123" && KodSerwisu::tekstKodu(0).empty() && KodSerwisu::tekstKodu(-4).empty());
+        CHECK(KodSerwisu::idZKodu("MMS123") == 123);
+        CHECK(KodSerwisu::idZKodu("mms7") == 7);                         // wielkość liter bez znaczenia (wpis ręczny na Rhino)
+        CHECK(KodSerwisu::idZKodu("  MMS45\r\n") == 45);                // znaki końca linii i spacje z czytnika
+        CHECK(!KodSerwisu::idZKodu("MMS"));
+        CHECK(!KodSerwisu::idZKodu("MMS0"));
+        CHECK(!KodSerwisu::idZKodu("MMS12a"));
+        CHECK(!KodSerwisu::idZKodu("MM123"));
+        CHECK(!KodSerwisu::idZKodu("2000000000015"));                    // kod EAN elementu to nie serwis
+        CHECK(!KodSerwisu::idZKodu("MMS1234567890123"));                 // za długi
+        CHECK(KodSerwisu::idZKodu("MMS999999999999") == 999999999999LL);
+        CHECK(KodSerwisu::poczatekKodu("M") && KodSerwisu::poczatekKodu("mm") && KodSerwisu::poczatekKodu("MMS12"));
+        CHECK(!KodSerwisu::poczatekKodu("MX") && !KodSerwisu::poczatekKodu("") && !KodSerwisu::poczatekKodu("MMS1a"));
+        // kod rysuje się jako Code 128 i mieści się w naklejce 50 x 25 mm (203 dpi)
+        auto et = KodSerwisu::etykieta(123, "2026-12-18", "Wzmacniacz Yamaha", "Pracownia", "brak dźwięku", 2);
+        CHECK(et.kod == "MMS123" && et.typ == KodKreskowy::Typ::Code128 && et.kopie == 2);
+        CHECK(et.symbol == "Serwis 2026-12-18" && et.drugaLinia == "Wzmacniacz Yamaha");
+        CHECK(!KodKreskowy::moduly(et.typ, et.kod).empty());
+        EtykietyZPL::Ustawienia u;
+        u.szerMm = 50; u.wysMm = 25;
+        const std::string z = EtykietyZPL::zpl(et, u);
+        CHECK(z.find("^BCN") != std::string::npos && z.find("^FDMMS123^FS") != std::string::npos && z.find("^PQ2") != std::string::npos);
+        CHECK(z.find("Serwis 2026-12-18") != std::string::npos);
+        CHECK(KodSerwisu::etykieta(5, "", "Radio", "", "").symbol == "Serwis");
     }
 
     std::cout << sprawdzenia << " sprawdzeń, " << bledy << " błędów\n";

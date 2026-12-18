@@ -33,7 +33,7 @@ if [ ! -f "$B/Magmass.exe" ]; then
         OPCJE=(-DDM_KAMERA=ON -DOpenCV_STATIC=ON "-DOpenCV_DIR=$OCV")
     fi
     cmake -S . -B "$B" -G "$GEN" -DCMAKE_BUILD_TYPE=Release -DUSE_SYSTEM_WX=ON ${OPCJE[@]+"${OPCJE[@]}"}
-    cmake --build "$B" -j"$(nproc)"
+    cmake --build "$B" -j8
 fi
 command -v python3 >/dev/null && python3 narzedzia/zbuduj_pomoc.py >/dev/null || true
 

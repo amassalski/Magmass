@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Magmass\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 20:34+0000\n"
+"POT-Creation-Date: 2026-11-24 06:57+0000\n"
 "PO-Revision-Date: 2026-10-20 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: English\n"
@@ -93,7 +93,7 @@ msgstr ""
 "a lower value)."
 
 #: src/GUI/DialogAudioLampy.cpp:660 src/GUI/DialogAudioLampy.cpp:723
-#: src/GUI/OknoGlowne.cpp:692
+#: src/GUI/OknoGlowne.cpp:705
 msgid "Brak połączenia z bazą danych."
 msgstr "No database connection."
 
@@ -619,7 +619,7 @@ msgid "Parametry"
 msgstr "Parameters"
 
 #: src/GUI/DialogCewkiAL.cpp:45 src/GUI/DialogMetodyGraficzne.cpp:310
-#: src/GUI/DialogTrafoPPEtap3.cpp:108 src/GUI/DialogTrafoSE.cpp:106
+#: src/GUI/DialogTrafoPPEtap3.cpp:109 src/GUI/DialogTrafoSE.cpp:106
 #: src/GUI/DialogTrafoSEWykonane.cpp:81
 msgid "Wyniki"
 msgstr "Results"
@@ -728,7 +728,7 @@ msgid "Anuluj"
 msgstr "Cancel"
 
 #: src/GUI/DialogDatasheetMouser.cpp:67 src/GUI/DialogEtykiet.cpp:163
-#: src/GUI/DialogZebra.cpp:158 src/GUI/OknoGlowne.cpp:890
+#: src/GUI/DialogZebra.cpp:158 src/GUI/OknoGlowne.cpp:1006
 #: src/GUI/PanelElementow.cpp:203 src/GUI/PanelElementow.cpp:504
 #: src/GUI/PanelKatalogu.cpp:230 src/GUI/PanelKatalogu.cpp:475
 #: src/GUI/PanelKategorii.cpp:70 src/GUI/PanelKsiazek.cpp:245
@@ -1298,7 +1298,7 @@ msgstr "Cannot issue more items than are in stock."
 msgid "Wybierz zdjęcie elementu"
 msgstr "Select component photo"
 
-#: src/GUI/DialogElementu.cpp:493 src/GUI/OknoGlowne.cpp:884
+#: src/GUI/DialogElementu.cpp:493 src/GUI/OknoGlowne.cpp:1000
 #: src/GUI/PanelPodgladu.cpp:193 src/GUI/ZdjeciaElementow.cpp:87
 #: src/GUI/ZdjeciaElementow.cpp:103
 msgid ""
@@ -1416,7 +1416,7 @@ msgstr "✓ ZPL file saved."
 
 #: src/GUI/DialogEtykiet.cpp:188 src/GUI/DialogEtykiet.cpp:281
 #: src/GUI/DialogEtykiet.cpp:291 src/GUI/DialogEtykiet.cpp:312
-#: src/GUI/OknoGlowne.cpp:793
+#: src/GUI/OknoGlowne.cpp:909
 msgid "Etykiety"
 msgstr "Labels"
 
@@ -1780,7 +1780,7 @@ msgstr "Save Set as CSV"
 
 #: src/GUI/DialogImportuElementow.cpp:342
 #: src/GUI/DialogImportuElementow.cpp:352 src/GUI/DialogRaportu.cpp:151
-#: src/GUI/DialogZestawienia.cpp:223 src/GUI/OknoGlowne.cpp:976
+#: src/GUI/DialogZestawienia.cpp:223 src/GUI/OknoGlowne.cpp:1092
 #: src/GUI/PanelKatalogu.cpp:568 src/GUI/PanelKatalogu.cpp:587
 #: src/GUI/PanelKsiazek.cpp:600 src/GUI/PanelKsiazek.cpp:615
 #: src/GUI/PanelNarzedzi.cpp:467 src/GUI/PanelNarzedzi.cpp:482
@@ -2597,7 +2597,7 @@ msgstr "Add Parameter"
 msgid "Usuń parametr"
 msgstr "Remove Parameter"
 
-#: src/GUI/DialogKatalogu.cpp:162 src/GUI/OknoGlowne.cpp:89
+#: src/GUI/DialogKatalogu.cpp:162 src/GUI/OknoGlowne.cpp:95
 #: src/GUI/PanelElementow.cpp:660 src/GUI/PanelKatalogu.cpp:231
 #: src/GUI/PanelKatalogu.cpp:509
 msgid "Katalog"
@@ -2836,7 +2836,7 @@ msgstr "Invalid response from the National Library: "
 #: src/GUI/DialogKsiazki.cpp:226 src/GUI/DialogKsiazki.cpp:230
 #: src/GUI/DialogKsiazki.cpp:257 src/GUI/DialogKsiazki.cpp:271
 #: src/GUI/DialogKsiazki.cpp:287 src/GUI/DialogKsiazki.cpp:312
-#: src/GUI/DialogKsiazki.cpp:319 src/GUI/OknoGlowne.cpp:91
+#: src/GUI/DialogKsiazki.cpp:319 src/GUI/OknoGlowne.cpp:97
 #: src/GUI/PanelKsiazek.cpp:224 src/GUI/PanelKsiazek.cpp:246
 #: src/GUI/PanelKsiazek.cpp:461 src/GUI/PanelKsiazek.cpp:465
 #: src/GUI/PanelKsiazek.cpp:521 src/GUI/PanelKsiazek.cpp:538
@@ -3747,7 +3747,7 @@ msgstr "Password:"
 msgid "Zapamiętaj hasło w pliku konfiguracji (zapis jako zwykły tekst)"
 msgstr "Remember password in the config file (saved as plain text)"
 
-#: src/GUI/DialogPolaczenia.cpp:54 src/GUI/OknoGlowne.cpp:246
+#: src/GUI/DialogPolaczenia.cpp:54 src/GUI/OknoGlowne.cpp:254
 msgid "Plik konfiguracji: "
 msgstr "Config file: "
 
@@ -4549,38 +4549,42 @@ msgid "Mesa Boogie DR: odczepy 4, 8 i 16 Ω (10 warstw)"
 msgstr "Mesa Boogie DR: 4, 8 and 16 Ω taps (10 layers)"
 
 #: src/GUI/DialogTrafoPPEtap3.cpp:66
+msgid "Mesa Boogie DR zmodyfikowany: odczepy 4, 8 i 16 Ω (11 warstw)"
+msgstr "Mesa Boogie DR modified: 4, 8 and 16 Ω taps (11 layers)"
+
+#: src/GUI/DialogTrafoPPEtap3.cpp:67
 msgid "własny (tabela sekcji)"
 msgstr "custom (section table)"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:70
+#: src/GUI/DialogTrafoPPEtap3.cpp:71
 msgid "Sekcje wtórne połączone"
 msgstr "Secondary sections connected"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:72
+#: src/GUI/DialogTrafoPPEtap3.cpp:73
 msgid "szeregowo"
 msgstr "in series"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:73
+#: src/GUI/DialogTrafoPPEtap3.cpp:74
 msgid "równolegle (równe sekcje)"
 msgstr "in parallel (equal sections)"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:77
+#: src/GUI/DialogTrafoPPEtap3.cpp:78
 msgid "Odczep wtórnego (DR)"
 msgstr "Secondary tap (DR)"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:79
+#: src/GUI/DialogTrafoPPEtap3.cpp:80
 msgid "4 Ω"
 msgstr "4 Ω"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:80
+#: src/GUI/DialogTrafoPPEtap3.cpp:81
 msgid "8 Ω"
 msgstr "8 Ω"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:81
+#: src/GUI/DialogTrafoPPEtap3.cpp:82
 msgid "16 Ω"
 msgstr "16 Ω"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:83
+#: src/GUI/DialogTrafoPPEtap3.cpp:84
 msgid ""
 "Transformator z odczepami (Mesa Boogie DR) ma wszystkie trzy obciążenia "
 "naraz; tu wybierasz, dla którego liczysz wyniki. Zestawienie wszystkich "
@@ -4590,43 +4594,43 @@ msgstr ""
 " here the tap the results are calculated for. All three are summarised below"
 " the section table."
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:94
+#: src/GUI/DialogTrafoPPEtap3.cpp:95
 msgid "Przegroda karkasu [mm] ="
 msgstr "Bobbin divider [mm] ="
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:95
+#: src/GUI/DialogTrafoPPEtap3.cpp:96
 msgid "Ścianka karkasu [mm] ="
 msgstr "Bobbin wall [mm] ="
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:96
+#: src/GUI/DialogTrafoPPEtap3.cpp:97
 msgid "Margines warstwy [mm] ="
 msgstr "Layer margin [mm] ="
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:97
+#: src/GUI/DialogTrafoPPEtap3.cpp:98
 msgid "Przekładki warstw [mm] ="
 msgstr "Layer insulation [mm] ="
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:98
+#: src/GUI/DialogTrafoPPEtap3.cpp:99
 msgid "Poprawka k (brzegi) ="
 msgstr "Correction k (edge effects) ="
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:99
+#: src/GUI/DialogTrafoPPEtap3.cpp:100
 msgid "Rezystywność Cu [Ω·mm²/m] ="
 msgstr "Copper resistivity [Ω·mm²/m] ="
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:123 src/GUI/DialogTrafoSEWykonane.cpp:96
+#: src/GUI/DialogTrafoPPEtap3.cpp:124 src/GUI/DialogTrafoSEWykonane.cpp:96
 msgid "Komunikaty"
 msgstr "Messages"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:128 src/GUI/DialogTrafoSEWykonane.cpp:101
+#: src/GUI/DialogTrafoPPEtap3.cpp:129 src/GUI/DialogTrafoSEWykonane.cpp:101
 msgid "Powrót"
 msgstr "Back"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:132 src/GUI/DialogTrafoSEWykonane.cpp:105
+#: src/GUI/DialogTrafoPPEtap3.cpp:133 src/GUI/DialogTrafoSEWykonane.cpp:105
 msgid "Rozmieszczenie uzwojeń w oknie (od rdzenia)"
 msgstr "Winding layout in the window (from the core)"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:263
+#: src/GUI/DialogTrafoPPEtap3.cpp:264
 msgid ""
 "Uwagi: uzupełnij pola liczbami większymi od zera. Suma zwojów A w tabeli "
 "sekcji musi być równa zwojom pierwotnym, suma W wtórnym (przy połączeniu "
@@ -4638,67 +4642,67 @@ msgstr ""
 "turns (for a parallel connection each W section has as many turns as the "
 "secondary); the chambers must fit in the window."
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271 src/GUI/DialogTrafoSEWykonane.cpp:179
+#: src/GUI/DialogTrafoPPEtap3.cpp:272 src/GUI/DialogTrafoSEWykonane.cpp:179
 msgid "Sekcja"
 msgstr "Section"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271
+#: src/GUI/DialogTrafoPPEtap3.cpp:272
 msgid "komora"
 msgstr "chamber"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271 src/GUI/DialogTrafoPPEtap3.cpp:282
+#: src/GUI/DialogTrafoPPEtap3.cpp:272 src/GUI/DialogTrafoPPEtap3.cpp:283
 #: src/GUI/DialogTrafoSEWykonane.cpp:179 src/GUI/DialogTrafoSieciowy.cpp:204
 msgid "zwoje"
 msgstr "turns"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271 src/GUI/DialogTrafoSEWykonane.cpp:179
+#: src/GUI/DialogTrafoPPEtap3.cpp:272 src/GUI/DialogTrafoSEWykonane.cpp:179
 #: src/GUI/DialogTrafoSieciowy.cpp:204
 msgid "zw/warstwa"
 msgstr "t/layer"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271 src/GUI/DialogTrafoSEWykonane.cpp:179
+#: src/GUI/DialogTrafoPPEtap3.cpp:272 src/GUI/DialogTrafoSEWykonane.cpp:179
 #: src/GUI/DialogTrafoSieciowy.cpp:205
 msgid "warstw"
 msgstr "layers"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271 src/GUI/DialogTrafoSEWykonane.cpp:179
+#: src/GUI/DialogTrafoPPEtap3.cpp:272 src/GUI/DialogTrafoSEWykonane.cpp:179
 #: src/GUI/DialogTrafoSieciowy.cpp:205
 msgid "grubość[mm]"
 msgstr "thick.[mm]"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:271 src/GUI/DialogTrafoSEWykonane.cpp:179
+#: src/GUI/DialogTrafoPPEtap3.cpp:272 src/GUI/DialogTrafoSEWykonane.cpp:179
 msgid "zwój[cm]"
 msgstr "turn[cm]"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:281
+#: src/GUI/DialogTrafoPPEtap3.cpp:282
 msgid "Odczepy (każdy dla własnego obciążenia):"
 msgstr "Taps (each for its own load):"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:282
+#: src/GUI/DialogTrafoPPEtap3.cpp:283
 msgid "odczep"
 msgstr "tap"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:282
+#: src/GUI/DialogTrafoPPEtap3.cpp:283
 msgid "Raa[Ω]"
 msgstr "Raa[Ω]"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:282
+#: src/GUI/DialogTrafoPPEtap3.cpp:283
 msgid "Lr[H]"
 msgstr "Lr[H]"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:282
+#: src/GUI/DialogTrafoPPEtap3.cpp:283
 msgid "Rw[Ω]"
 msgstr "Rw[Ω]"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:282
+#: src/GUI/DialogTrafoPPEtap3.cpp:283
 msgid "η"
 msgstr "η"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:289
+#: src/GUI/DialogTrafoPPEtap3.cpp:290
 msgid "Indukcyjność pierwotna jest mniejsza od pożądanej - dodaj zwoje. "
 msgstr "Primary inductance is below the desired value - add turns. "
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:290
+#: src/GUI/DialogTrafoPPEtap3.cpp:291
 msgid ""
 "Indukcyjność rozproszenia przekracza dopuszczalną - przeplataj uzwojenia lub"
 " zmniejsz grubość uzwojeń. "
@@ -4706,11 +4710,11 @@ msgstr ""
 "Leakage inductance exceeds the permissible value - interleave the windings "
 "or reduce winding thickness. "
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:291 src/GUI/DialogTrafoSEWykonane.cpp:193
+#: src/GUI/DialogTrafoPPEtap3.cpp:292 src/GUI/DialogTrafoSEWykonane.cpp:193
 msgid "Uzwojenia nie mieszczą się w oknie. "
 msgstr "The windings do not fit in the window. "
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:292
+#: src/GUI/DialogTrafoPPEtap3.cpp:293
 msgid ""
 "Podzielona sekcja pierwotna ma nieparzystą liczbę warstw (*) - trudniej "
 "połączyć sekcje; zmień liczbę zwojów lub drut. "
@@ -4718,7 +4722,7 @@ msgstr ""
 "The split primary section has an odd number of layers (*) - the sections are"
 " harder to connect; change the turns or the wire. "
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:293
+#: src/GUI/DialogTrafoPPEtap3.cpp:294
 msgid ""
 "Którakolwiek komora nie ma równych amperozwojów A i W - strumień "
 "rozproszenia nie zamyka się w komorze, wynik rozproszenia jest orientacyjny."
@@ -4924,7 +4928,7 @@ msgstr "Warning: the windings do not fit in the core window."
 msgid "Ustawienia"
 msgstr "Settings"
 
-#: src/GUI/DialogUstawien.cpp:33 src/GUI/OknoGlowne.cpp:286
+#: src/GUI/DialogUstawien.cpp:33 src/GUI/OknoGlowne.cpp:294
 msgid "&Ustawienia połączenia..."
 msgstr "&Connection Settings..."
 
@@ -4998,7 +5002,7 @@ msgid "klucz z maila od Mousera (xxxxxxxx-xxxx-...)"
 msgstr "key from the Mouser email (xxxxxxxx-xxxx-...)"
 
 #: src/GUI/DialogUstawien.cpp:112 src/GUI/DialogUstawien.cpp:121
-#: src/GUI/OknoGlowne.cpp:636
+#: src/GUI/OknoGlowne.cpp:649
 msgid "Baza danych"
 msgstr "Database"
 
@@ -5015,8 +5019,8 @@ msgid "Folder PDF:"
 msgstr "PDF folder:"
 
 #: src/GUI/DialogUstawien.cpp:145 src/GUI/DialogUstawien.cpp:380
-#: src/GUI/OknoGlowne.cpp:1012 src/GUI/OknoGlowne.cpp:1022
-#: src/GUI/OknoGlowne.cpp:1029 src/GUI/OknoGlowne.cpp:1037
+#: src/GUI/OknoGlowne.cpp:1128 src/GUI/OknoGlowne.cpp:1138
+#: src/GUI/OknoGlowne.cpp:1145 src/GUI/OknoGlowne.cpp:1153
 msgid "Aktualizacje"
 msgstr "Updates"
 
@@ -5118,15 +5122,15 @@ msgstr ""
 msgid "Inne"
 msgstr "Other"
 
-#: src/GUI/DialogUstawien.cpp:286 src/GUI/OknoGlowne.cpp:698
+#: src/GUI/DialogUstawien.cpp:286 src/GUI/OknoGlowne.cpp:711
 msgid "Serwer: "
 msgstr "Server: "
 
-#: src/GUI/DialogUstawien.cpp:287 src/GUI/OknoGlowne.cpp:699
+#: src/GUI/DialogUstawien.cpp:287 src/GUI/OknoGlowne.cpp:712
 msgid "Baza: "
 msgstr "Database: "
 
-#: src/GUI/DialogUstawien.cpp:288 src/GUI/OknoGlowne.cpp:700
+#: src/GUI/DialogUstawien.cpp:288 src/GUI/OknoGlowne.cpp:713
 msgid "Użytkownik: "
 msgstr "User: "
 
@@ -5472,23 +5476,23 @@ msgstr ""
 "%s (%zu of %zu)\n"
 "This may take a few minutes..."
 
-#: src/GUI/OknoGlowne.cpp:86 src/GUI/PanelSerwisu.cpp:213
+#: src/GUI/OknoGlowne.cpp:92 src/GUI/PanelSerwisu.cpp:213
 #: src/GUI/PanelSerwisu.cpp:412
 msgid "Magazyn"
 msgstr "Inventory"
 
-#: src/GUI/OknoGlowne.cpp:88
+#: src/GUI/OknoGlowne.cpp:94
 msgid "Projekty"
 msgstr "Projects"
 
-#: src/GUI/OknoGlowne.cpp:93 src/GUI/PanelNarzedzi.cpp:120
+#: src/GUI/OknoGlowne.cpp:99 src/GUI/PanelNarzedzi.cpp:120
 #: src/GUI/PanelNarzedzi.cpp:127 src/GUI/PanelNarzedzi.cpp:256
 #: src/GUI/PanelNarzedzi.cpp:405 src/GUI/PanelNarzedzi.cpp:415
 #: src/GUI/PanelNarzedzi.cpp:431 src/GUI/PanelNarzedzi.cpp:497
 msgid "Narzędzia"
 msgstr "Tools"
 
-#: src/GUI/OknoGlowne.cpp:95 src/GUI/PanelSerwisu.cpp:109
+#: src/GUI/OknoGlowne.cpp:101 src/GUI/PanelSerwisu.cpp:109
 #: src/GUI/PanelSerwisu.cpp:122 src/GUI/PanelSerwisu.cpp:126
 #: src/GUI/PanelSerwisu.cpp:130 src/GUI/PanelSerwisu.cpp:328
 #: src/GUI/PanelSerwisu.cpp:335 src/GUI/PanelSerwisu.cpp:476
@@ -5497,380 +5501,388 @@ msgstr "Tools"
 msgid "Serwis"
 msgstr "Service"
 
-#: src/GUI/OknoGlowne.cpp:120
+#: src/GUI/OknoGlowne.cpp:126
 msgid "Nie znaleziono elementu w magazynie"
 msgstr "Item not found in stock"
 
-#: src/GUI/OknoGlowne.cpp:161
+#: src/GUI/OknoGlowne.cpp:167
 msgid "Gotowy"
 msgstr "Ready"
 
-#: src/GUI/OknoGlowne.cpp:162 src/GUI/OknoGlowne.cpp:422
-#: src/GUI/OknoGlowne.cpp:547
+#: src/GUI/OknoGlowne.cpp:168 src/GUI/OknoGlowne.cpp:433
+#: src/GUI/OknoGlowne.cpp:560
 msgid "Brak połączenia z bazą"
 msgstr "Not connected to the database"
 
-#: src/GUI/OknoGlowne.cpp:280
+#: src/GUI/OknoGlowne.cpp:288
 msgid "Za&kończ\tCtrl+Q"
 msgstr "E&xit\tCtrl+Q"
 
-#: src/GUI/OknoGlowne.cpp:283
+#: src/GUI/OknoGlowne.cpp:291
 msgid "&Połącz\tCtrl+L"
 msgstr "&Connect\tCtrl+L"
 
-#: src/GUI/OknoGlowne.cpp:284
+#: src/GUI/OknoGlowne.cpp:292
 msgid "&Rozłącz"
 msgstr "&Disconnect"
 
-#: src/GUI/OknoGlowne.cpp:287
+#: src/GUI/OknoGlowne.cpp:295
 msgid "U&twórz / zaktualizuj strukturę bazy..."
 msgstr "Cr&eate / Update Database Structure..."
 
-#: src/GUI/OknoGlowne.cpp:288
+#: src/GUI/OknoGlowne.cpp:296
 msgid "&Informacje o bazie..."
 msgstr "Database &Information..."
 
-#: src/GUI/OknoGlowne.cpp:291
+#: src/GUI/OknoGlowne.cpp:298
+msgid "Zapisz &kopię bazy danych..."
+msgstr "Save database &backup..."
+
+#: src/GUI/OknoGlowne.cpp:299
+msgid "Prz&ywróć bazę z kopii..."
+msgstr "&Restore database from backup..."
+
+#: src/GUI/OknoGlowne.cpp:302
 msgid "&Nowy element...\tCtrl+N"
 msgstr "&New Component...\tCtrl+N"
 
-#: src/GUI/OknoGlowne.cpp:292
+#: src/GUI/OknoGlowne.cpp:303
 msgid "&Edytuj element...\tCtrl+E"
 msgstr "&Edit Component...\tCtrl+E"
 
-#: src/GUI/OknoGlowne.cpp:293
+#: src/GUI/OknoGlowne.cpp:304
 msgid "Zmień &stan magazynowy...\tCtrl+T"
 msgstr "Change &Stock...\tCtrl+T"
 
-#: src/GUI/OknoGlowne.cpp:294
+#: src/GUI/OknoGlowne.cpp:305
 msgid "&Usuń element"
 msgstr "&Delete Component"
 
-#: src/GUI/OknoGlowne.cpp:296
+#: src/GUI/OknoGlowne.cpp:307
 msgid "Nowa kategoria &główna...\tCtrl+Shift+N"
 msgstr "New &Top-Level Category...\tCtrl+Shift+N"
 
-#: src/GUI/OknoGlowne.cpp:297
+#: src/GUI/OknoGlowne.cpp:308
 msgid "Nowa &podkategoria..."
 msgstr "New &Subcategory..."
 
-#: src/GUI/OknoGlowne.cpp:298
+#: src/GUI/OknoGlowne.cpp:309
 msgid "Zmień nazwę &kategorii..."
 msgstr "Rename &Category..."
 
-#: src/GUI/OknoGlowne.cpp:299
+#: src/GUI/OknoGlowne.cpp:310
 msgid "Usuń k&ategorię"
 msgstr "Delete C&ategory"
 
-#: src/GUI/OknoGlowne.cpp:301
+#: src/GUI/OknoGlowne.cpp:312
 msgid "Importuj kategorie s&tartowe"
 msgstr "Import &Starter Categories"
 
-#: src/GUI/OknoGlowne.cpp:302
+#: src/GUI/OknoGlowne.cpp:313
 msgid "&Importuj kategorie z pliku..."
 msgstr "&Import Categories from File..."
 
-#: src/GUI/OknoGlowne.cpp:304
+#: src/GUI/OknoGlowne.cpp:315
 msgid "&Obudowy (typy, moc, napięcie, biblioteki Eagle)..."
 msgstr "&Footprints (types, power, voltage, Eagle libraries)..."
 
-#: src/GUI/OknoGlowne.cpp:305
+#: src/GUI/OknoGlowne.cpp:316
 msgid "&Generator szeregów E (rezystory, kondensatory, cewki)..."
 msgstr "&E-Series Generator (resistors, capacitors, inductors)..."
 
-#: src/GUI/OknoGlowne.cpp:306
+#: src/GUI/OknoGlowne.cpp:317
 msgid "Importuj elementy z pliku &CSV..."
 msgstr "Import Components from &CSV File..."
 
-#: src/GUI/OknoGlowne.cpp:308
+#: src/GUI/OknoGlowne.cpp:319
 msgid "Drukuj &etykiety z kodem kreskowym...\tCtrl+P"
 msgstr "Print Barcode &Labels...\tCtrl+P"
 
-#: src/GUI/OknoGlowne.cpp:309
+#: src/GUI/OknoGlowne.cpp:320
 msgid "Znajdź element po &zdjęciu kodu..."
 msgstr "Find Component by Code &Photo..."
 
-#: src/GUI/OknoGlowne.cpp:310
+#: src/GUI/OknoGlowne.cpp:321
 msgid "E&ksportuj listę do CSV...\tCtrl+Shift+E"
 msgstr "E&xport List to CSV...\tCtrl+Shift+E"
 
-#: src/GUI/OknoGlowne.cpp:313
+#: src/GUI/OknoGlowne.cpp:324
 msgid "&Nowy projekt..."
 msgstr "&New Project..."
 
-#: src/GUI/OknoGlowne.cpp:314
+#: src/GUI/OknoGlowne.cpp:325
 msgid "&Edytuj projekt..."
 msgstr "&Edit Project..."
 
-#: src/GUI/OknoGlowne.cpp:315
+#: src/GUI/OknoGlowne.cpp:326
 msgid "&Usuń projekt"
 msgstr "&Delete Project"
 
-#: src/GUI/OknoGlowne.cpp:317
+#: src/GUI/OknoGlowne.cpp:328
 msgid "&Importuj listę części (KiCad / Eagle)...\tCtrl+I"
 msgstr "&Import Parts List (KiCad / Eagle)...\tCtrl+I"
 
-#: src/GUI/OknoGlowne.cpp:318
+#: src/GUI/OknoGlowne.cpp:329
 msgid "&Dodaj część do projektu..."
 msgstr "&Add Part to Project..."
 
-#: src/GUI/OknoGlowne.cpp:319
+#: src/GUI/OknoGlowne.cpp:330
 msgid "&Wydaj wszystko dostępne"
 msgstr "&Issue All Available"
 
-#: src/GUI/OknoGlowne.cpp:320
+#: src/GUI/OknoGlowne.cpp:331
 msgid "&Lista zakupów do CSV..."
 msgstr "&Shopping List to CSV..."
 
-#: src/GUI/OknoGlowne.cpp:322
+#: src/GUI/OknoGlowne.cpp:333
 msgid "Skrypt &atrybutów dla Eagle (.scr)..."
 msgstr "&Attribute Script for Eagle (.scr)..."
 
-#: src/GUI/OknoGlowne.cpp:323
+#: src/GUI/OknoGlowne.cpp:334
 msgid "Program ULP dla Eagle (lista części do CSV)..."
 msgstr "ULP Program for Eagle (parts list to CSV)..."
 
-#: src/GUI/OknoGlowne.cpp:326
+#: src/GUI/OknoGlowne.cpp:337
 msgid "&Nowa pozycja katalogu..."
 msgstr "&New Catalog Entry..."
 
-#: src/GUI/OknoGlowne.cpp:327
+#: src/GUI/OknoGlowne.cpp:338
 msgid "&Edytuj pozycję..."
 msgstr "&Edit Entry..."
 
-#: src/GUI/OknoGlowne.cpp:328
+#: src/GUI/OknoGlowne.cpp:339
 msgid "&Usuń pozycję"
 msgstr "&Delete Entry"
 
-#: src/GUI/OknoGlowne.cpp:330
+#: src/GUI/OknoGlowne.cpp:341
 msgid "&Dodaj do magazynu..."
 msgstr "&Add to Inventory..."
 
-#: src/GUI/OknoGlowne.cpp:332
+#: src/GUI/OknoGlowne.cpp:343
 msgid "&Importuj katalog z CSV..."
 msgstr "&Import Catalog from CSV..."
 
-#: src/GUI/OknoGlowne.cpp:333
+#: src/GUI/OknoGlowne.cpp:344
 msgid "E&ksportuj katalog do CSV..."
 msgstr "E&xport Catalog to CSV..."
 
-#: src/GUI/OknoGlowne.cpp:334
+#: src/GUI/OknoGlowne.cpp:345
 msgid "Zapisz &szablon CSV..."
 msgstr "Save CSV &Template..."
 
-#: src/GUI/OknoGlowne.cpp:336
+#: src/GUI/OknoGlowne.cpp:347
 msgid "&Otwórz datasheet"
 msgstr "&Open Datasheet"
 
-#: src/GUI/OknoGlowne.cpp:337
+#: src/GUI/OknoGlowne.cpp:348
 msgid "Odczytaj &parametry z datasheetu (PDF)..."
 msgstr "Read &Parameters from Datasheet (PDF)..."
 
-#: src/GUI/OknoGlowne.cpp:340
+#: src/GUI/OknoGlowne.cpp:351
 msgid "&Raporty...\tCtrl+R"
 msgstr "&Reports...\tCtrl+R"
 
-#: src/GUI/OknoGlowne.cpp:343
+#: src/GUI/OknoGlowne.cpp:354
 msgid "&Lista sklepów...\tCtrl+Shift+S"
 msgstr "&Shop List...\tCtrl+Shift+S"
 
-#: src/GUI/OknoGlowne.cpp:344
+#: src/GUI/OknoGlowne.cpp:355
 msgid "Sklepy, ceny i &datasheet wybranego elementu...\tCtrl+K"
 msgstr "Shops, Prices and &Datasheet of Selected Component...\tCtrl+K"
 
-#: src/GUI/OknoGlowne.cpp:346
+#: src/GUI/OknoGlowne.cpp:357
 msgid "&Najtańsze zestawienie zakupów...\tCtrl+Shift+Z"
 msgstr "&Cheapest Shopping Summary...\tCtrl+Shift+Z"
 
-#: src/GUI/OknoGlowne.cpp:349
+#: src/GUI/OknoGlowne.cpp:360
 msgid "Kamera &termowizyjna (InfiRay T3 Pro)...\tCtrl+Shift+T"
 msgstr "&Thermal camera (InfiRay T3 Pro)...\tCtrl+Shift+T"
 
-#: src/GUI/OknoGlowne.cpp:353
+#: src/GUI/OknoGlowne.cpp:364
 msgid "&Paski kolorów i kody SMD...\tCtrl+D"
 msgstr "&Color Bands and SMD Codes...\tCtrl+D"
 
-#: src/GUI/OknoGlowne.cpp:354
+#: src/GUI/OknoGlowne.cpp:365
 msgid "&Kalkulatory (dzielnik, LED, filtr RC)...\tCtrl+Shift+K"
 msgstr "&Calculators (divider, LED, RC filter)...\tCtrl+Shift+K"
 
-#: src/GUI/OknoGlowne.cpp:355
+#: src/GUI/OknoGlowne.cpp:366
 msgid "Narzędzia &audio i lampowe (dB, RIAA)...\tCtrl+Shift+L"
 msgstr "&Audio and tube tools (dB, RIAA)...\tCtrl+Shift+L"
 
-#: src/GUI/OknoGlowne.cpp:356
+#: src/GUI/OknoGlowne.cpp:367
 msgid "Metody &graficzne (charakterystyki lamp)...\tCtrl+Shift+G"
 msgstr "&Graphical methods (tube characteristics)...\tCtrl+Shift+G"
 
-#: src/GUI/OknoGlowne.cpp:357
+#: src/GUI/OknoGlowne.cpp:368
 msgid "&Zniekształcenia harmoniczne (metoda graficzna)...\tCtrl+Shift+Z"
 msgstr "&Harmonic distortion (graphical method)...\tCtrl+Shift+Z"
 
-#: src/GUI/OknoGlowne.cpp:360
+#: src/GUI/OknoGlowne.cpp:371
 msgid "&Dławik zasilacza...\tCtrl+Shift+D"
 msgstr "&Power supply choke...\tCtrl+Shift+D"
 
-#: src/GUI/OknoGlowne.cpp:361
+#: src/GUI/OknoGlowne.cpp:372
 msgid "Transformator &sieciowy..."
 msgstr "&Mains transformer..."
 
-#: src/GUI/OknoGlowne.cpp:362
+#: src/GUI/OknoGlowne.cpp:373
 msgid "Transformator głośnikowy &PP..."
 msgstr "Push-pull &output transformer..."
 
-#: src/GUI/OknoGlowne.cpp:363
+#: src/GUI/OknoGlowne.cpp:374
 msgid "Transformator głośnikowy S&E..."
 msgstr "Single-ended output transformer (S&E)..."
 
-#: src/GUI/OknoGlowne.cpp:364
+#: src/GUI/OknoGlowne.cpp:375
 msgid "Cewka na rdzeniu z &AL (ferryt, toroid)..."
 msgstr "Coil on a core with &AL (ferrite, toroid)..."
 
-#: src/GUI/OknoGlowne.cpp:365
+#: src/GUI/OknoGlowne.cpp:376
 msgid "Cewki &powietrzne (jedno- i wielowarstwowe)..."
 msgstr "&Air-core coils (single- and multi-layer)..."
 
-#: src/GUI/OknoGlowne.cpp:367
+#: src/GUI/OknoGlowne.cpp:378
 msgid "&Elementy indukcyjne"
 msgstr "&Inductive components"
 
-#: src/GUI/OknoGlowne.cpp:372
+#: src/GUI/OknoGlowne.cpp:383
 msgid "&Odśwież\tF5"
 msgstr "&Refresh\tF5"
 
-#: src/GUI/OknoGlowne.cpp:373
+#: src/GUI/OknoGlowne.cpp:384
 msgid "&Szukaj\tCtrl+F"
 msgstr "&Search\tCtrl+F"
 
-#: src/GUI/OknoGlowne.cpp:374
+#: src/GUI/OknoGlowne.cpp:385
 msgid "Pokaż &dziennik zdarzeń"
 msgstr "Show &Event Log"
 
-#: src/GUI/OknoGlowne.cpp:377
+#: src/GUI/OknoGlowne.cpp:388
 msgid "&Ustawienia aplikacji..."
 msgstr "&Application Settings..."
 
-#: src/GUI/OknoGlowne.cpp:380
+#: src/GUI/OknoGlowne.cpp:391
 msgid "&Spis treści\tF1"
 msgstr "&Contents\tF1"
 
-#: src/GUI/OknoGlowne.cpp:381
+#: src/GUI/OknoGlowne.cpp:392
 msgid "Otwórz pomoc w &przeglądarce"
 msgstr "Open Help in &Browser"
 
-#: src/GUI/OknoGlowne.cpp:383
+#: src/GUI/OknoGlowne.cpp:394
 msgid "Sprawdź &aktualizacje..."
 msgstr "Check for &Updates..."
 
-#: src/GUI/OknoGlowne.cpp:384
+#: src/GUI/OknoGlowne.cpp:395
 msgid "Sprawdzaj aktualizacje przy &uruchomieniu"
 msgstr "Check for updates at &startup"
 
-#: src/GUI/OknoGlowne.cpp:387
+#: src/GUI/OknoGlowne.cpp:398
 msgid "&O programie..."
 msgstr "&About..."
 
-#: src/GUI/OknoGlowne.cpp:390
+#: src/GUI/OknoGlowne.cpp:401
 msgid "&Program"
 msgstr "&Program"
 
-#: src/GUI/OknoGlowne.cpp:391
+#: src/GUI/OknoGlowne.cpp:402
 msgid "&Baza danych"
 msgstr "&Database"
 
-#: src/GUI/OknoGlowne.cpp:392
+#: src/GUI/OknoGlowne.cpp:403
 msgid "&Magazyn"
 msgstr "&Inventory"
 
-#: src/GUI/OknoGlowne.cpp:393
+#: src/GUI/OknoGlowne.cpp:404
 msgid "Pro&jekty"
 msgstr "Pro&jects"
 
-#: src/GUI/OknoGlowne.cpp:394
+#: src/GUI/OknoGlowne.cpp:405
 msgid "&Katalog"
 msgstr "&Catalog"
 
-#: src/GUI/OknoGlowne.cpp:395
+#: src/GUI/OknoGlowne.cpp:406
 msgid "&Raporty"
 msgstr "&Reports"
 
-#: src/GUI/OknoGlowne.cpp:396
+#: src/GUI/OknoGlowne.cpp:407
 msgid "S&klepy"
 msgstr "S&hops"
 
-#: src/GUI/OknoGlowne.cpp:397
+#: src/GUI/OknoGlowne.cpp:408
 msgid "Ka&mera"
 msgstr "Ca&mera"
 
-#: src/GUI/OknoGlowne.cpp:398
+#: src/GUI/OknoGlowne.cpp:409
 msgid "&Narzędzia"
 msgstr "&Tools"
 
-#: src/GUI/OknoGlowne.cpp:399
+#: src/GUI/OknoGlowne.cpp:410
 msgid "&Widok"
 msgstr "&View"
 
-#: src/GUI/OknoGlowne.cpp:400
+#: src/GUI/OknoGlowne.cpp:411
 msgid "&Ustawienia"
 msgstr "&Settings"
 
-#: src/GUI/OknoGlowne.cpp:401
+#: src/GUI/OknoGlowne.cpp:412
 msgid "Pomo&c"
 msgstr "&Help"
 
-#: src/GUI/OknoGlowne.cpp:416
+#: src/GUI/OknoGlowne.cpp:427
 msgid "Łączenie z bazą..."
 msgstr "Connecting to the database..."
 
-#: src/GUI/OknoGlowne.cpp:515
+#: src/GUI/OknoGlowne.cpp:528
 msgid "Hasło użytkownika "
 msgstr "Password for user "
 
-#: src/GUI/OknoGlowne.cpp:515
+#: src/GUI/OknoGlowne.cpp:528
 msgid " do bazy "
 msgstr " on database "
 
-#: src/GUI/OknoGlowne.cpp:517
+#: src/GUI/OknoGlowne.cpp:530
 msgid "Hasło do bazy danych"
 msgstr "Database Password"
 
-#: src/GUI/OknoGlowne.cpp:519
+#: src/GUI/OknoGlowne.cpp:532
 msgid "Łączenie anulowane"
 msgstr "Connection cancelled"
 
-#: src/GUI/OknoGlowne.cpp:530
+#: src/GUI/OknoGlowne.cpp:543
 msgid "Łączenie z "
 msgstr "Connecting to "
 
-#: src/GUI/OknoGlowne.cpp:546
+#: src/GUI/OknoGlowne.cpp:559
 msgid "✗ Nie udało się połączyć: "
 msgstr "✗ Connection failed: "
 
-#: src/GUI/OknoGlowne.cpp:553
+#: src/GUI/OknoGlowne.cpp:566
 msgid "✓ Połączono z bazą danych"
 msgstr "✓ Connected to the database"
 
-#: src/GUI/OknoGlowne.cpp:554
+#: src/GUI/OknoGlowne.cpp:567
 msgid "Połączono z bazą danych"
 msgstr "Connected to the database"
 
-#: src/GUI/OknoGlowne.cpp:563
+#: src/GUI/OknoGlowne.cpp:576
 msgid "  PostgreSQL "
 msgstr "  PostgreSQL "
 
-#: src/GUI/OknoGlowne.cpp:563
+#: src/GUI/OknoGlowne.cpp:576
 msgid ", użytkownik "
 msgstr ", user "
 
-#: src/GUI/OknoGlowne.cpp:567
+#: src/GUI/OknoGlowne.cpp:580
 msgid "  Baza nie zawiera struktury programu."
 msgstr "  The database does not contain the program structure."
 
-#: src/GUI/OknoGlowne.cpp:569
+#: src/GUI/OknoGlowne.cpp:582
 msgid "Baza „"
 msgstr "Database “"
 
-#: src/GUI/OknoGlowne.cpp:570
+#: src/GUI/OknoGlowne.cpp:583
 msgid ""
 "” nie zawiera jeszcze tabel programu.\n"
 "\n"
@@ -5880,15 +5892,15 @@ msgstr ""
 "\n"
 "Create the database structure now?"
 
-#: src/GUI/OknoGlowne.cpp:571
+#: src/GUI/OknoGlowne.cpp:584
 msgid "Brak struktury bazy"
 msgstr "No Database Structure"
 
-#: src/GUI/OknoGlowne.cpp:574
+#: src/GUI/OknoGlowne.cpp:587
 msgid "  Struktura bazy jest przestarzała."
 msgstr "  The database structure is outdated."
 
-#: src/GUI/OknoGlowne.cpp:576
+#: src/GUI/OknoGlowne.cpp:589
 msgid ""
 "Struktura bazy jest w starszej wersji niż wymaga program.\n"
 "\n"
@@ -5898,23 +5910,23 @@ msgstr ""
 "\n"
 "Update it now? (No data will be deleted.)"
 
-#: src/GUI/OknoGlowne.cpp:578
+#: src/GUI/OknoGlowne.cpp:591
 msgid "Aktualizacja bazy"
 msgstr "Database Update"
 
-#: src/GUI/OknoGlowne.cpp:581
+#: src/GUI/OknoGlowne.cpp:594
 msgid "  Struktura bazy: wersja "
 msgstr "  Database structure: version "
 
-#: src/GUI/OknoGlowne.cpp:631
+#: src/GUI/OknoGlowne.cpp:644
 msgid "✓ Struktura bazy utworzona / zaktualizowana"
 msgstr "✓ Database structure created / updated"
 
-#: src/GUI/OknoGlowne.cpp:632
+#: src/GUI/OknoGlowne.cpp:645
 msgid "Struktura bazy gotowa"
 msgstr "Database Structure Ready"
 
-#: src/GUI/OknoGlowne.cpp:635
+#: src/GUI/OknoGlowne.cpp:648
 msgid ""
 "Struktura bazy została utworzona lub zaktualizowana.\n"
 "\n"
@@ -5922,11 +5934,11 @@ msgstr ""
 "The database structure has been created or updated.\n"
 "\n"
 
-#: src/GUI/OknoGlowne.cpp:638
+#: src/GUI/OknoGlowne.cpp:651
 msgid "✗ Błąd tworzenia struktury bazy: "
 msgstr "✗ Error creating database structure: "
 
-#: src/GUI/OknoGlowne.cpp:639
+#: src/GUI/OknoGlowne.cpp:652
 msgid ""
 "Nie udało się utworzyć struktury bazy:\n"
 "\n"
@@ -5934,7 +5946,7 @@ msgstr ""
 "Failed to create the database structure:\n"
 "\n"
 
-#: src/GUI/OknoGlowne.cpp:640
+#: src/GUI/OknoGlowne.cpp:653
 msgid ""
 "\n"
 "\n"
@@ -5944,23 +5956,23 @@ msgstr ""
 "\n"
 "Progress:\n"
 
-#: src/GUI/OknoGlowne.cpp:641
+#: src/GUI/OknoGlowne.cpp:654
 msgid "Błąd bazy danych"
 msgstr "Database Error"
 
-#: src/GUI/OknoGlowne.cpp:661
+#: src/GUI/OknoGlowne.cpp:674
 msgid "Rozłączono z bazą danych"
 msgstr "Disconnected from the database"
 
-#: src/GUI/OknoGlowne.cpp:662
+#: src/GUI/OknoGlowne.cpp:675
 msgid "Rozłączono"
 msgstr "Disconnected"
 
-#: src/GUI/OknoGlowne.cpp:672
+#: src/GUI/OknoGlowne.cpp:685
 msgid "Zapisano ustawienia połączenia"
 msgstr "Connection settings saved"
 
-#: src/GUI/OknoGlowne.cpp:681
+#: src/GUI/OknoGlowne.cpp:694
 msgid ""
 "Struktura bazy już istnieje.\n"
 "\n"
@@ -5970,64 +5982,216 @@ msgstr ""
 "\n"
 "Run the update? The scripts are safe: they fill in missing items and do not delete data."
 
-#: src/GUI/OknoGlowne.cpp:683
+#: src/GUI/OknoGlowne.cpp:696
 msgid "Aktualizacja struktury bazy"
 msgstr "Database Structure Update"
 
-#: src/GUI/OknoGlowne.cpp:692 src/GUI/OknoGlowne.cpp:705
+#: src/GUI/OknoGlowne.cpp:705 src/GUI/OknoGlowne.cpp:718
 msgid "Informacje o bazie"
 msgstr "Database Information"
 
-#: src/GUI/OknoGlowne.cpp:701
+#: src/GUI/OknoGlowne.cpp:714
 msgid "Wersja PostgreSQL: "
 msgstr "PostgreSQL version: "
 
-#: src/GUI/OknoGlowne.cpp:702
+#: src/GUI/OknoGlowne.cpp:715
 msgid "Struktura programu: "
 msgstr "Program structure: "
 
-#: src/GUI/OknoGlowne.cpp:703
+#: src/GUI/OknoGlowne.cpp:716
 msgid "wersja "
 msgstr "version "
 
-#: src/GUI/OknoGlowne.cpp:704
+#: src/GUI/OknoGlowne.cpp:717
 msgid "brak (użyj Baza danych → Utwórz / zaktualizuj)"
 msgstr "none (use Database → Create / Update)"
 
-#: src/GUI/OknoGlowne.cpp:753
+#: src/GUI/OknoGlowne.cpp:725
+msgid "Baza nie zawiera struktury programu, więc nie ma czego kopiować."
+msgstr ""
+"The database has no program structure, so there is nothing to back up."
+
+#: src/GUI/OknoGlowne.cpp:725 src/GUI/OknoGlowne.cpp:738
+#: src/GUI/OknoGlowne.cpp:746 src/GUI/OknoGlowne.cpp:755
+msgid "Kopia bazy danych"
+msgstr "Database backup"
+
+#: src/GUI/OknoGlowne.cpp:730
+msgid "Zapisz kopię bazy danych"
+msgstr "Save database backup"
+
+#: src/GUI/OknoGlowne.cpp:731
+msgid "Kopia bazy Magmass (*.mmkopia)|*.mmkopia"
+msgstr "Magmass database backup (*.mmkopia)|*.mmkopia"
+
+#: src/GUI/OknoGlowne.cpp:738
+msgid "Zapisywanie..."
+msgstr "Saving..."
+
+#: src/GUI/OknoGlowne.cpp:742 src/GUI/OknoGlowne.cpp:807
+msgid "Tabela: "
+msgstr "Table: "
+
+#: src/GUI/OknoGlowne.cpp:746
+msgid ""
+"Kopia nie została zapisana.\n"
+"\n"
+msgstr ""
+"The backup was not saved.\n"
+"\n"
+
+#: src/GUI/OknoGlowne.cpp:747
+msgid "Kopia bazy danych: błąd: "
+msgstr "Database backup: error: "
+
+#: src/GUI/OknoGlowne.cpp:750
+#, c-format
+msgid "Zapisano kopię bazy: %d tabel, %lld wierszy, %.1f MB."
+msgstr "Backup saved: %d tables, %lld rows, %.1f MB."
+
+#: src/GUI/OknoGlowne.cpp:754
+msgid ""
+"Plik zawiera wszystkie dane programu (bez hasła do bazy). Przechowuj go w "
+"bezpiecznym miejscu, najlepiej poza tym komputerem."
+msgstr ""
+"The file contains all program data (without the database password). Keep it "
+"in a safe place, preferably outside this computer."
+
+#: src/GUI/OknoGlowne.cpp:762
+msgid "Wybierz kopię bazy do przywrócenia"
+msgstr "Choose a database backup to restore"
+
+#: src/GUI/OknoGlowne.cpp:763
+msgid "Kopia bazy Magmass (*.mmkopia)|*.mmkopia|Wszystkie pliki (*.*)|*.*"
+msgstr "Magmass database backup (*.mmkopia)|*.mmkopia|All files (*.*)|*.*"
+
+#: src/GUI/OknoGlowne.cpp:770
+msgid ""
+"Tego pliku nie można przywrócić.\n"
+"\n"
+msgstr ""
+"This file cannot be restored.\n"
+"\n"
+
+#: src/GUI/OknoGlowne.cpp:770 src/GUI/OknoGlowne.cpp:774
+#: src/GUI/OknoGlowne.cpp:783 src/GUI/OknoGlowne.cpp:787
+#: src/GUI/OknoGlowne.cpp:799 src/GUI/OknoGlowne.cpp:804
+#: src/GUI/OknoGlowne.cpp:813 src/GUI/OknoGlowne.cpp:820
+msgid "Przywracanie bazy"
+msgstr "Restoring the database"
+
+#: src/GUI/OknoGlowne.cpp:774
+msgid ""
+"Kopia pochodzi z nowszej wersji programu. Zaktualizuj Magmass i spróbuj "
+"ponownie."
+msgstr ""
+"The backup comes from a newer version of the program. Update Magmass and try"
+" again."
+
+#: src/GUI/OknoGlowne.cpp:778
+msgid "Przywrócenie ZASTĄPI wszystkie dane w bazie „"
+msgstr "Restoring will REPLACE all data in the database \""
+
+#: src/GUI/OknoGlowne.cpp:779
+msgid ""
+"” danymi z kopii:\n"
+"\n"
+msgstr ""
+"\" with data from the backup:\n"
+"\n"
+
+#: src/GUI/OknoGlowne.cpp:779
+msgid "data kopii: "
+msgstr "backup date: "
+
+#: src/GUI/OknoGlowne.cpp:779
+msgid "baza źródłowa: "
+msgstr "source database: "
+
+#: src/GUI/OknoGlowne.cpp:780
+msgid "wersja programu: "
+msgstr "program version: "
+
+#: src/GUI/OknoGlowne.cpp:781
+msgid ""
+"Dane wprowadzone po utworzeniu kopii zostaną utracone. Przed zmianą program zapisze kopię bezpieczeństwa obecnych danych obok wybranego pliku.\n"
+"\n"
+"Kontynuować?"
+msgstr ""
+"Data entered after the backup was made will be lost. Before the change the program will save a safety backup of the current data next to the chosen file.\n"
+"\n"
+"Continue?"
+
+#: src/GUI/OknoGlowne.cpp:787
+msgid "Nie udało się utworzyć struktury bazy: "
+msgstr "Could not create the database structure: "
+
+#: src/GUI/OknoGlowne.cpp:798
+msgid ""
+"Nie udało się zapisać kopii bezpieczeństwa, więc baza nie została zmieniona.\n"
+"\n"
+msgstr ""
+"The safety backup could not be saved, so the database was not changed.\n"
+"\n"
+
+#: src/GUI/OknoGlowne.cpp:804
+msgid "Wczytywanie..."
+msgstr "Loading..."
+
+#: src/GUI/OknoGlowne.cpp:811
+msgid ""
+"Przywracanie nie powiodło się, baza została bez zmian.\n"
+"\n"
+msgstr ""
+"Restoring failed, the database was left unchanged.\n"
+"\n"
+
+#: src/GUI/OknoGlowne.cpp:812
+msgid "Kopia bezpieczeństwa: "
+msgstr "Safety backup: "
+
+#: src/GUI/OknoGlowne.cpp:814
+msgid "Przywracanie bazy: błąd: "
+msgstr "Restoring the database: error: "
+
+#: src/GUI/OknoGlowne.cpp:820
+msgid "Kopia bezpieczeństwa poprzednich danych: "
+msgstr "Safety backup of the previous data: "
+
+#: src/GUI/OknoGlowne.cpp:869
 msgid "Nie znaleziono katalogu „sql” ze skryptami obok programu."
 msgstr "The \"sql\" directory with scripts was not found next to the program."
 
-#: src/GUI/OknoGlowne.cpp:754 src/GUI/OknoGlowne.cpp:778
-#: src/GUI/OknoGlowne.cpp:787
+#: src/GUI/OknoGlowne.cpp:870 src/GUI/OknoGlowne.cpp:894
+#: src/GUI/OknoGlowne.cpp:903
 msgid "Import kategorii"
 msgstr "Import Categories"
 
-#: src/GUI/OknoGlowne.cpp:761
+#: src/GUI/OknoGlowne.cpp:877
 msgid "Wybierz plik z kategoriami"
 msgstr "Select a Categories File"
 
-#: src/GUI/OknoGlowne.cpp:762
+#: src/GUI/OknoGlowne.cpp:878
 msgid "Pliki tekstowe (*.txt;*.csv)|*.txt;*.csv|Wszystkie pliki|*"
 msgstr "Text files (*.txt;*.csv)|*.txt;*.csv|All files|*"
 
-#: src/GUI/OknoGlowne.cpp:777
+#: src/GUI/OknoGlowne.cpp:893
 msgid "✗ Import kategorii nie powiódł się: "
 msgstr "✗ Category import failed: "
 
-#: src/GUI/OknoGlowne.cpp:781
+#: src/GUI/OknoGlowne.cpp:897
 msgid "Wczytano ścieżek: "
 msgstr "Paths read: "
 
-#: src/GUI/OknoGlowne.cpp:782
+#: src/GUI/OknoGlowne.cpp:898
 msgid ", dodano nowych kategorii: "
 msgstr ", new categories added: "
 
-#: src/GUI/OknoGlowne.cpp:783
+#: src/GUI/OknoGlowne.cpp:899
 msgid "✓ Import kategorii. "
 msgstr "✓ Category import. "
 
-#: src/GUI/OknoGlowne.cpp:786
+#: src/GUI/OknoGlowne.cpp:902
 msgid ""
 "\n"
 "\n"
@@ -6037,11 +6201,11 @@ msgstr ""
 "\n"
 "All categories already existed."
 
-#: src/GUI/OknoGlowne.cpp:793
+#: src/GUI/OknoGlowne.cpp:909
 msgid "Lista elementów jest pusta, nie ma czego drukować."
 msgstr "The component list is empty, nothing to print."
 
-#: src/GUI/OknoGlowne.cpp:866
+#: src/GUI/OknoGlowne.cpp:982
 #, c-format
 msgid ""
 "✓ Generator szeregów: dodano %d, dodano ilość %d, uzupełniono %d, pominięto "
@@ -6049,7 +6213,7 @@ msgid ""
 msgstr ""
 "✓ Series generator: added %d, added quantity %d, filled in %d, skipped %d"
 
-#: src/GUI/OknoGlowne.cpp:876
+#: src/GUI/OknoGlowne.cpp:992
 #, c-format
 msgid ""
 "✓ Import CSV: dodano %d, dodano ilość %d, uzupełniono %d, pominięto %d, "
@@ -6058,47 +6222,47 @@ msgstr ""
 "✓ CSV import: added %d, added quantity %d, filled in %d, skipped %d, errors "
 "%zu"
 
-#: src/GUI/OknoGlowne.cpp:883
+#: src/GUI/OknoGlowne.cpp:999
 msgid "Wybierz zdjęcie etykiety z kodem kreskowym"
 msgstr "Select a Photo of the Barcode Label"
 
-#: src/GUI/OknoGlowne.cpp:891
+#: src/GUI/OknoGlowne.cpp:1007
 msgid "Odczyt kodu"
 msgstr "Code Reading"
 
-#: src/GUI/OknoGlowne.cpp:895
+#: src/GUI/OknoGlowne.cpp:1011
 msgid "Odczytano kod: "
 msgstr "Code read: "
 
-#: src/GUI/OknoGlowne.cpp:970
+#: src/GUI/OknoGlowne.cpp:1086
 msgid "Lista elementów jest pusta, nie ma czego eksportować."
 msgstr "The component list is empty, nothing to export."
 
-#: src/GUI/OknoGlowne.cpp:970 src/GUI/OknoGlowne.cpp:982
+#: src/GUI/OknoGlowne.cpp:1086 src/GUI/OknoGlowne.cpp:1098
 msgid "Eksport do CSV"
 msgstr "Export to CSV"
 
-#: src/GUI/OknoGlowne.cpp:974
+#: src/GUI/OknoGlowne.cpp:1090
 msgid "Eksport listy do CSV"
 msgstr "Export List to CSV"
 
-#: src/GUI/OknoGlowne.cpp:981
+#: src/GUI/OknoGlowne.cpp:1097
 msgid "✗ Eksport nie powiódł się: "
 msgstr "✗ Export failed: "
 
-#: src/GUI/OknoGlowne.cpp:985
+#: src/GUI/OknoGlowne.cpp:1101
 msgid "✓ Wyeksportowano "
 msgstr "✓ Exported "
 
-#: src/GUI/OknoGlowne.cpp:985
+#: src/GUI/OknoGlowne.cpp:1101
 msgid " elementów do: "
 msgstr " components to: "
 
-#: src/GUI/OknoGlowne.cpp:986
+#: src/GUI/OknoGlowne.cpp:1102
 msgid "Wyeksportowano do CSV"
 msgstr "Exported to CSV"
 
-#: src/GUI/OknoGlowne.cpp:1011
+#: src/GUI/OknoGlowne.cpp:1127
 msgid ""
 "Adres repozytorium w ustawieniach jest nieprawidłowy. Podaj adres w postaci "
 "https://github.com/wlasciciel/repozytorium"
@@ -6106,11 +6270,11 @@ msgstr ""
 "The repository address in settings is invalid. Enter the address in the form"
 " https://github.com/owner/repository"
 
-#: src/GUI/OknoGlowne.cpp:1017
+#: src/GUI/OknoGlowne.cpp:1133
 msgid "Sprawdzam, czy jest nowsza wersja..."
 msgstr "Checking for a newer version..."
 
-#: src/GUI/OknoGlowne.cpp:1022
+#: src/GUI/OknoGlowne.cpp:1138
 msgid ""
 "Nie udało się sprawdzić aktualizacji.\n"
 "\n"
@@ -6118,23 +6282,23 @@ msgstr ""
 "Failed to check for updates.\n"
 "\n"
 
-#: src/GUI/OknoGlowne.cpp:1026
+#: src/GUI/OknoGlowne.cpp:1142
 msgid "Plik z numerem wersji ma nieoczekiwaną treść."
 msgstr "The version number file has unexpected content."
 
-#: src/GUI/OknoGlowne.cpp:1029
+#: src/GUI/OknoGlowne.cpp:1145
 msgid "Masz najnowszą wersję programu ("
 msgstr "You have the latest version of the program ("
 
-#: src/GUI/OknoGlowne.cpp:1033
+#: src/GUI/OknoGlowne.cpp:1149
 msgid "Dostępna jest nowa wersja programu: "
 msgstr "A new version of the program is available: "
 
-#: src/GUI/OknoGlowne.cpp:1033
+#: src/GUI/OknoGlowne.cpp:1149
 msgid " (masz "
 msgstr " (you have "
 
-#: src/GUI/OknoGlowne.cpp:1036
+#: src/GUI/OknoGlowne.cpp:1152
 msgid ""
 "\n"
 "\n"
@@ -8078,15 +8242,15 @@ msgstr ""
 msgid "wykres poglądowy (przykładowa trioda)"
 msgstr "schematic chart (example triode)"
 
-#: src/GUI/PoleDaty.cpp:42
+#: src/GUI/PoleDaty.cpp:43
 msgid "Dziś"
 msgstr "Today"
 
-#: src/GUI/PoleDaty.cpp:45
+#: src/GUI/PoleDaty.cpp:46
 msgid "Brak daty"
 msgstr "No date"
 
-#: src/GUI/PoleDaty.cpp:95
+#: src/GUI/PoleDaty.cpp:96
 msgid "Pokaż kalendarz"
 msgstr "Show calendar"
 
@@ -8167,9 +8331,121 @@ msgstr "Failed to load the help file."
 msgid "Magmass"
 msgstr "Magmass"
 
-#: src/GUI/DialogTrafoPPEtap3.cpp:66
-msgid "Mesa Boogie DR zmodyfikowany: odczepy 4, 8 i 16 Ω (11 warstw)"
-msgstr "Mesa Boogie DR modified: 4, 8 and 16 Ω taps (11 layers)"
+msgid "Wartość pozycji (ilość × cena)"
+msgstr "Item value (quantity × price)"
+
+msgid "  (wartość pozycji: "
+msgstr "  (item value: "
+
+msgid "Wartość pozycji"
+msgstr "Item value"
+
+msgid "Naklejka serwisowa z kodem kreskowym"
+msgstr "Service sticker with barcode"
+
+msgid ""
+"Kod na naklejce to polecenie: po zeskanowaniu czytnikiem program otwiera ten"
+" wpis serwisowy."
+msgstr ""
+"The code on the sticker is a command: when scanned, the program opens this "
+"service entry."
+
+msgid "Kopie"
+msgstr "Copies"
+
+msgid "Szerokość naklejki [mm]"
+msgstr "Sticker width [mm]"
+
+msgid "Wysokość naklejki [mm]"
+msgstr "Sticker height [mm]"
+
+msgid "Kod"
+msgstr "Code"
+
+msgid "Ustawienia drukarki Zebra..."
+msgstr "Zebra printer settings..."
+
+msgid "Co wpisać w Rhino 4200..."
+msgstr "What to enter on the Rhino 4200..."
+
+msgid "Kopiuj tekst kodu"
+msgstr "Copy code text"
+
+msgid "Naklejka serwisowa"
+msgstr "Service sticker"
+
+msgid "Zapisz naklejkę jako PNG"
+msgstr "Save sticker as PNG"
+
+msgid "✓ Zapisano obraz."
+msgstr "✓ Image saved."
+
+msgid "✓ Skopiowano: "
+msgstr "✓ Copied: "
+
+msgid ""
+"DYMO Rhino 4200 nie łączy się z komputerem, więc naklejkę trzeba wpisać na jego klawiaturze:\n"
+"\n"
+msgstr ""
+"The DYMO Rhino 4200 does not connect to a computer, so the sticker has to be typed on its keyboard:\n"
+"\n"
+
+msgid ""
+"1. Wybierz kod kreskowy (klawisz kodów kreskowych), typ Code 128 (może być "
+"też Code 39).\n"
+msgstr ""
+"1. Choose a barcode (the barcode key), type Code 128 (Code 39 also works).\n"
+
+msgid "2. Wpisz tekst kodu: "
+msgstr "2. Enter the code text: "
+
+msgid " (wielkimi literami, bez spacji).\n"
+msgstr " (capital letters, no spaces).\n"
+
+msgid "3. Pod albo obok kodu dopisz zwykły tekst, np. datę "
+msgstr "3. Add plain text under or next to the code, e.g. the date "
+
+msgid ""
+" i nazwę urządzenia.\n"
+"\n"
+msgstr ""
+" and the device name.\n"
+"\n"
+
+msgid ""
+"Czytnik wpisze ten sam tekst jak klawiatura, a program otworzy wpis "
+"serwisowy nr "
+msgstr ""
+"The scanner types the same text like a keyboard, and the program opens "
+"service entry no. "
+
+msgid ". Kod jest krótki, żeby zmieścił się na wąskiej taśmie."
+msgstr ". The code is short so that it fits on a narrow tape."
+
+msgid "Naklejka na Rhino 4200"
+msgstr "Sticker for Rhino 4200"
+
+msgid "Naklejka z kodem..."
+msgstr "Sticker with code..."
+
+msgid "Naklejka z kodem kreskowym..."
+msgstr "Sticker with barcode..."
+
+msgid ""
+"Nie ma wpisu serwisowego nr %lld (kod z naklejki). Mógł zostać usunięty."
+msgstr ""
+"There is no service entry no. %lld (code from the sticker). It may have been"
+" deleted."
+
+msgid ""
+"Wpis jest poza zakresem dat ustawionym w filtrach. Wyczyść filtr dat i "
+"spróbuj ponownie."
+msgstr ""
+"The entry is outside the date range set in the filters. Clear the date "
+"filter and try again."
+
+msgid "Najpierw połącz się z bazą danych, żeby otworzyć wpis z naklejki."
+msgstr "Connect to the database first to open the entry from the sticker."
 
 #~ msgid "Grubość przegrody karkasu [mm] ="
 #~ msgstr "Bobbin partition thickness [mm] ="

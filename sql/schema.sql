@@ -348,6 +348,9 @@ CREATE INDEX IF NOT EXISTS idx_tbl_elementy_lokalizacje_lok
 -- Wersja 2: oznaczenia części (np. "R1, R2, R5") w pozycjach listy części projektu
 ALTER TABLE public.tbl_pozycje_projektow ADD COLUMN IF NOT EXISTS oznaczenia character varying(2000);
 
+-- Wartość pozycji magazynowej = ilość × cena jednostkowa; utrzymuje ją wyzwalacz trg_elementy_wartosc_pozycji
+ALTER TABLE public.tbl_elementy ADD COLUMN IF NOT EXISTS wartosc_pozycji numeric(14,2);
+
 INSERT INTO public.tbl_wersja_schematu (wersja, opis)
 SELECT 1, 'Struktura początkowa'
 WHERE NOT EXISTS (SELECT 1 FROM public.tbl_wersja_schematu WHERE wersja = 1);
@@ -826,3 +829,13 @@ CREATE INDEX IF NOT EXISTS idx_tbl_serwis_czesci_element ON public.tbl_serwis_cz
 INSERT INTO public.tbl_wersja_schematu (wersja, opis)
 SELECT 19, 'Części serwisowe z magazynu'
 WHERE NOT EXISTS (SELECT 1 FROM public.tbl_wersja_schematu WHERE wersja = 19);
+
+-- ---------------------------------------------------------------------
+-- Wersja 20: wartość pozycji magazynowej (kolumna liczona wyzwalaczem) i wyzwalacze numeracji id
+-- (wyzwalacze zakłada funkcje_i_trigger.sql, wykonywany przy aktualizacji bazy)
+-- ---------------------------------------------------------------------
+ALTER TABLE public.tbl_elementy ADD COLUMN IF NOT EXISTS wartosc_pozycji numeric(14,2);
+
+INSERT INTO public.tbl_wersja_schematu (wersja, opis)
+SELECT 20, 'Wartość pozycji (ilość × cena) liczona wyzwalaczem; wyzwalacze numeracji id'
+WHERE NOT EXISTS (SELECT 1 FROM public.tbl_wersja_schematu WHERE wersja = 20);

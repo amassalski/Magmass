@@ -69,6 +69,8 @@ cmake --build build -j
 ```
 Pakiet DEB: `narzedzia/zbuduj_deb.sh`.
 
+Trinity Desktop (TDE): Magmass jest programem wxWidgets/GTK i działa pod TDE bez zmian. Wpis w menu K i ikony instaluje `narzedzia/instalator/tde.sh` (domyślnie w `~/.local`, dla wszystkich: `sudo narzedzia/instalator/tde.sh --prefiks /opt/trinity`; usuwanie: `--odinstaluj`). Wygląd okien pochodzi z motywu GTK (w TDE: pakiet tde-gtk-qt-engine, Centrum sterowania / Wygląd i motywy / Styl GTK). Natywnego interfejsu TQt nie ma.
+
 **Windows (MSYS2, powłoka UCRT64)**
 
 > Magmass wymaga wxWidgets 3.3 (ciemny motyw systemu na Windows działa dopiero w tej wersji): zainstaluj `mingw-w64-ucrt-x86_64-wxwidgets3.3-msw` (CMake wybierze go sam, a z wersją 3.2 zatrzyma konfigurację). Wyłączenie ciemnego motywu: `motyw=jasny` w `[interfejs]` w config.ini. Do testów na starszej bibliotece: `-DMAGMASS_DOPUSC_WX32=ON` (bez ciemnego motywu).

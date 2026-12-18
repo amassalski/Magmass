@@ -98,6 +98,9 @@ public:
     bool wycofajTransakcje();
     bool wTransakcji() const { return wTransakcji_; }
 
+    /// Surowy uchwyt libpq (dla COPY w kopii zapasowej); nie przechowuj go po rozłączeniu
+    PGconn* uchwyt() const { return polaczenie_; }
+
     std::string pobierzBlad() const { return blad_; }
 
     // Informacje o połączeniu

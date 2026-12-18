@@ -118,7 +118,8 @@ PanelElementow::PanelElementow(wxWindow* parent, LogikaMagazynu& logika)
         {"Obudowa", 65, wxLIST_FORMAT_LEFT},    {"Kategoria", 140, wxLIST_FORMAT_LEFT},
         {"Miejsce", 100, wxLIST_FORMAT_LEFT},
         {"Ilość", 55, wxLIST_FORMAT_RIGHT},     {"Min.", 45, wxLIST_FORMAT_RIGHT},
-        {"Cena", 85, wxLIST_FORMAT_RIGHT}};
+        {"Cena", 85, wxLIST_FORMAT_RIGHT},
+        {"Wartość pozycji", 95, wxLIST_FORMAT_RIGHT}};
     for (int i = 0; i < K_LICZBA; ++i) {
         lista_->InsertColumn(i, TR(kolumny[i].tytul), kolumny[i].wyrownanie, kolumny[i].szerokosc);
     }
@@ -149,6 +150,7 @@ PanelElementow::PanelElementow(wxWindow* parent, LogikaMagazynu& logika)
         dodaj(TR("Ilość"), wxString::Format("%d", e.iloscDostepna) +
               (e.iloscMinimalna > 0 ? wxString::Format(TR(" (minimum %d)"), e.iloscMinimalna) : wxString()));
         dodaj(TR("Cena"), TekstKomorki(e, K_CENA) + (e.cena ? " " + TekstZUTF8(e.waluta) : wxString()));
+        if (e.wartoscPozycji) dodaj(TR("Wartość pozycji"), TekstKomorki(e, K_WARTOSC_POZ));
         dodaj(TR("Tagi"), TekstZUTF8(e.tagi));
         return t;
     });
@@ -190,6 +192,7 @@ wxString PanelElementow::TekstKomorki(const Element& e, int kolumna) const {
         case K_ILOSC: return wxString::Format("%d", e.iloscDostepna);
         case K_MIN: return e.iloscMinimalna > 0 ? wxString::Format("%d", e.iloscMinimalna) : wxString();
         case K_CENA: return formatCeny(e.cena, e.waluta);
+        case K_WARTOSC_POZ: return formatCeny(e.wartoscPozycji, e.waluta);
         default: return wxString();
     }
 }
@@ -385,6 +388,7 @@ void PanelElementow::Posortuj() {
             case K_ILOSC: return a.iloscDostepna < b.iloscDostepna;
             case K_MIN: return a.iloscMinimalna < b.iloscMinimalna;
             case K_CENA: return a.cena.value_or(-1.0) < b.cena.value_or(-1.0);
+            case K_WARTOSC_POZ: return a.wartoscPozycji.value_or(-1.0) < b.wartoscPozycji.value_or(-1.0);
             default: return klucz(a) < klucz(b);
         }
     };
@@ -516,7 +520,7 @@ void PanelElementow::ZmienStanWybranego() {
         Odswiez();
         return;
     }
-    DialogZmianyIlosci dlg(this, TekstZUTF8(aktualny->symbol), aktualny->iloscDostepna);
+    DialogZmianyIlosci dlg(this, TekstZUTF8(aktualny->symbol), aktualny->iloscDostepna, aktualny->cena, TekstZUTF8(aktualny->waluta));
     if (dlg.ShowModal() != wxID_OK) return;
 
     if (!logika_.zmienIlosc(aktualny->id, dlg.Zmiana(), dlg.Typ(), dlg.Komentarz())) {

@@ -46,11 +46,26 @@ niczego nie kasują, tylko dopisują to, czego brakuje.
 <b>Po każdej aktualizacji programu</b> wykonaj tę komendę jeszcze raz. Numer wersji struktury widać w
 <tt>Baza danych / Informacje o bazie...</tt>.
 <h2><a name=kopia>Kopia zapasowa</a></h2>
-Cały magazyn leży w bazie, więc kopię robi się narzędziami PostgreSQL, na przykład:
-<pre>pg_dump -h 192.168.111.100 -p 5433 -U uzytkownik -Fc elektronika &gt; magazyn.dump</pre>
-Odtworzenie: <tt>pg_restore -d elektronika magazyn.dump</tt>. Kopie warto robić regularnie, zwłaszcza przed aktualizacją
-struktury bazy. Zdjęcia i datasheety są w katalogach z <a href=#ustawienia>Ustawień</a>, więc one też wymagają
-kopii.
+Cały magazyn leży w bazie, a kopię zrobisz bez żadnych narzędzi PostgreSQL, z menu programu:
+<ul>
+<li><tt>Baza danych / Zapisz kopię bazy danych...</tt>: wskaż, gdzie zapisać plik <tt>.mmkopia</tt> (domyślna nazwa zawiera nazwę bazy,
+datę i godzinę). Plik zawiera dane wszystkich tabel programu (elementy, kategorie, projekty, sklepy, książki, narzędzia, serwis itd.)
+oraz stan numeracji. <b>Nie zawiera hasła do bazy.</b> Kopię można robić w czasie pracy programu, odczyt jest spójny.</li>
+<li><tt>Baza danych / Przywróć bazę z kopii...</tt>: wskaż plik kopii. Program sprawdzi plik (nagłówek i sumę kontrolną, więc
+uszkodzony lub ucięty plik zostanie odrzucony), pokaże datę kopii i zapyta o potwierdzenie. Przywrócenie <b>zastępuje wszystkie
+dane</b> w bazie danymi z kopii, a dane wprowadzone po jej wykonaniu zostaną utracone. Dlatego przed zmianą program sam zapisuje
+kopię bezpieczeństwa obecnych danych obok wybranego pliku (<tt>Magmass-przed-przywroceniem-...mmkopia</tt>); gdy tego nie da się
+zrobić, baza zostaje nietknięta. Przywracanie odbywa się w jednej transakcji: przy błędzie baza zostaje bez zmian.</li>
+</ul>
+Kopię można przywrócić do pustej bazy (na nowym komputerze lub serwerze): połącz się z nową bazą, a program utworzy strukturę i wczyta
+dane. Kopia z nowszej wersji programu niż zainstalowana jest odrzucana (zaktualizuj program); kopia ze starszej jest wczytywana, a
+struktura uzupełniana.
+<p>
+Kopie warto robić regularnie, zwłaszcza przed aktualizacją programu lub struktury bazy, i trzymać poza tym komputerem. Zdjęcia i
+datasheety są w katalogach z <a href=#ustawienia>Ustawień</a>, więc one nadal wymagają osobnej kopii (kopiowania tych katalogów).
+<p>
+Dla administratorów: tradycyjnie kopię całej bazy robi się też <tt>pg_dump -h 192.168.111.100 -p 5433 -U uzytkownik -Fc elektronika
+&gt; magazyn.dump</tt> i <tt>pg_restore -d elektronika magazyn.dump</tt>; zawiera ona także strukturę i funkcje.
 
 <a name=szybki-start>
 <h1>Szybkie wprowadzenie</h1>

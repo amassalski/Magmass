@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(Magmass VERSION 1.9.28 LANGUAGES CXX)
+project(Magmass VERSION 1.9.39 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -220,6 +220,7 @@ if(DM_BUILD_TESTS)
         tests/test_bazy.cpp
         src/BazaDanych/PolaczenieBazy.cpp
         src/BazaDanych/ManagerBazyDanych.cpp
+        src/BazaDanych/KopiaBazy.cpp
         src/Narzedzia/Konfiguracja.cpp
         src/Narzedzia/Liczby.cpp
         src/Narzedzia/Miejsce.cpp
@@ -308,6 +309,7 @@ if(DM_BUILD_TESTS)
         src/Eksport/EksportEagle.cpp src/Import/ParserCSV.cpp src/Import/MiniXML.cpp src/Import/ImportBOM.cpp
         src/Import/ImportKiCad.cpp src/Import/ImportEagle.cpp)
     target_include_directories(test_eagle PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+    target_compile_definitions(test_eagle PRIVATE DM_TEST_SQL_DIR_ULP="${CMAKE_CURRENT_SOURCE_DIR}/narzedzia/ulp")
     add_test(NAME test_eagle COMMAND test_eagle)
 
     # Szeregi E6-E96, zapis wartości RKM, generator i import elementów z CSV: bez bazy danych
@@ -324,7 +326,7 @@ if(DM_BUILD_TESTS)
     add_test(NAME test_kody_elementow COMMAND test_kody_elementow)
 
     # Kody kreskowe (EAN-13, EAN-8, Code128): bez bazy danych
-    add_executable(test_kody tests/test_kody.cpp src/Narzedzia/KodKreskowy.cpp src/Eksport/DrukujEtykiety.cpp src/Eksport/EtykietyZPL.cpp)
+    add_executable(test_kody tests/test_kody.cpp src/Narzedzia/KodKreskowy.cpp src/Narzedzia/KodSerwisu.cpp src/Eksport/DrukujEtykiety.cpp src/Eksport/EtykietyZPL.cpp)
     target_include_directories(test_kody PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
     add_test(NAME test_kody COMMAND test_kody)
 

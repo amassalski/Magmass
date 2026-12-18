@@ -40,6 +40,10 @@ public:
     /// Pokazuje wszystkie wpisy tego samego urządzenia (po numerze seryjnym, a bez niego po nazwie)
     void HistoriaUrzadzenia();
     bool EksportujCSV(const wxString& sciezka = wxEmptyString);
+    /// Okno naklejki z kodem kreskowym dla zaznaczonego wpisu
+    void Naklejka();
+    /// Otwiera formularz wpisu o podanym numerze (np. po zeskanowaniu naklejki); false, gdy takiego wpisu nie ma
+    bool OtworzPoNumerze(long long id);
 
     void Szukaj(const std::string& tekst);
     void UstawFiltr(const std::string& rodzaj, const std::string& status);
@@ -54,7 +58,7 @@ public:
     std::function<void(const wxString&)> naKomunikat;
 
 private:
-    enum { ID_S_NOWY = wxID_HIGHEST + 900, ID_S_EDYTUJ, ID_S_USUN, ID_S_DUPLIKUJ, ID_S_KAMERA, ID_S_PLIK, ID_S_HISTORIA, ID_S_EKSPORT, ID_S_USUN_ZDJECIE };
+    enum { ID_S_NOWY = wxID_HIGHEST + 900, ID_S_EDYTUJ, ID_S_USUN, ID_S_DUPLIKUJ, ID_S_KAMERA, ID_S_PLIK, ID_S_HISTORIA, ID_S_EKSPORT, ID_S_USUN_ZDJECIE, ID_S_NAKLEJKA };
     enum Kol { K_DATA, K_URZADZENIE, K_LOKALIZACJA, K_RODZAJ, K_STATUS, K_TECHNIK, K_CZESCI, K_ZDJECIA, K_LICZBA };
 
     LogikaSerwisu& logika_;

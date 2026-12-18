@@ -640,7 +640,8 @@ void SaveList (void)
       {
         printf ("%s", MakeList ()); // using "%s" to avoid problems if the list contains any '%'
       }
-      string Info = NumParts + "\n" + FileName;   // int + string rzutuje sie sam (sprawdzone w Eagle)
+      string Info;
+      sprintf (Info, "%d\n%s", NumParts, FileName);   // int + string nie dodaje sie w ULP, stad sprintf
       dlgMessageBox (tr ("Parts saved: ") + Info);
     }
   }

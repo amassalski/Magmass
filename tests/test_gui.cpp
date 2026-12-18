@@ -252,6 +252,12 @@ private:
         PomocGUI::WczytajOpisyZPliku();
         PomocGUI::WczytajOpisyZBazy();
         CHECK(okno->GetMenuBar()->FindItem(wxID_HELP) != nullptr);
+        {   // menu Baza danych: kopia i przywracanie (przy połączeniu z bazą dostępne)
+            wxMenuBar* pasek = okno->GetMenuBar();
+            const int idKopia = pasek->FindMenuItem(wxString::FromUTF8("Baza danych"), wxString::FromUTF8("Zapisz kopię bazy danych..."));
+            const int idPrzywroc = pasek->FindMenuItem(wxString::FromUTF8("Baza danych"), wxString::FromUTF8("Przywróć bazę z kopii..."));
+            CHECK(idKopia != wxNOT_FOUND && idPrzywroc != wxNOT_FOUND && idKopia != idPrzywroc);
+        }
 
         // dymki i klucze F1 w formularzu elementu
         {

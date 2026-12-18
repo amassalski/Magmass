@@ -459,3 +459,81 @@ $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS trg_obudowy_usuniecie ON public.tbl_obudowy;
 CREATE TRIGGER trg_obudowy_usuniecie BEFORE DELETE ON public.tbl_obudowy
     FOR EACH ROW EXECUTE PROCEDURE public.fn_obudowy_usuniecie();
+
+-- ---------------------------------------------------------------------
+-- Numeracja automatyczna zawsze aktualna: gdy do tabeli trafia wiersz z jawnie podanym id większym
+-- niż stan sekwencji (import, przywrócenie danych, ręczne SQL), sekwencja jest podciągana,
+-- więc kolejne dodawanie z programu nie zderzy się z istniejącym kluczem.
+-- ---------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_synchronizuj_numeracje() RETURNS trigger AS $$
+DECLARE
+    v_sek text;
+    v_ostatni bigint;
+    v_uzyty boolean;
+BEGIN
+    v_sek := pg_get_serial_sequence(format('%I.%I', TG_TABLE_SCHEMA, TG_TABLE_NAME), 'id');
+    IF v_sek IS NULL OR NEW.id IS NULL THEN
+        RETURN NEW;
+    END IF;
+    EXECUTE format('SELECT last_value, is_called FROM %s', v_sek) INTO v_ostatni, v_uzyty;
+    IF NOT v_uzyty THEN
+        v_ostatni := v_ostatni - 1;
+    END IF;
+    IF NEW.id > v_ostatni THEN
+        PERFORM setval(v_sek, NEW.id, true);
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DO $$
+DECLARE r record;
+BEGIN
+    FOR r IN
+        SELECT c.relname AS tabela
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'id' AND NOT a.attisdropped
+        WHERE n.nspname = 'public' AND c.relkind = 'r'
+    LOOP
+        IF pg_get_serial_sequence(format('public.%I', r.tabela), 'id') IS NOT NULL THEN
+            EXECUTE format('DROP TRIGGER IF EXISTS trg_numeracja ON public.%I', r.tabela);
+            EXECUTE format('CREATE TRIGGER trg_numeracja BEFORE INSERT ON public.%I FOR EACH ROW EXECUTE PROCEDURE fn_synchronizuj_numeracje()', r.tabela);
+        END IF;
+    END LOOP;
+END $$;
+
+-- ---------------------------------------------------------------------
+-- Wartość pozycji magazynowej (ilość × cena jednostkowa) liczona przez bazę
+-- ---------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_wartosc_pozycji() RETURNS trigger AS $$
+BEGIN
+    IF NEW.cena_jednostkowa IS NULL THEN
+        NEW.wartosc_pozycji := NULL;
+    ELSE
+        NEW.wartosc_pozycji := round(NEW.cena_jednostkowa * COALESCE(NEW.ilosc_dostepna, 0), 2);
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_elementy_wartosc_pozycji ON tbl_elementy;
+CREATE TRIGGER trg_elementy_wartosc_pozycji
+    BEFORE INSERT OR UPDATE OF ilosc_dostepna, cena_jednostkowa ON tbl_elementy
+    FOR EACH ROW EXECUTE PROCEDURE fn_wartosc_pozycji();
+
+-- jednorazowe uzupełnienie istniejących wierszy (bez zmiany daty „zmieniono”)
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM tbl_elementy
+               WHERE wartosc_pozycji IS DISTINCT FROM
+                     CASE WHEN cena_jednostkowa IS NULL THEN NULL
+                          ELSE round(cena_jednostkowa * COALESCE(ilosc_dostepna, 0), 2) END) THEN
+        ALTER TABLE tbl_elementy DISABLE TRIGGER trg_elementy_zmieniono;
+        UPDATE tbl_elementy SET ilosc_dostepna = ilosc_dostepna
+        WHERE wartosc_pozycji IS DISTINCT FROM
+              CASE WHEN cena_jednostkowa IS NULL THEN NULL
+                   ELSE round(cena_jednostkowa * COALESCE(ilosc_dostepna, 0), 2) END;
+        ALTER TABLE tbl_elementy ENABLE TRIGGER trg_elementy_zmieniono;
+    END IF;
+END $$;

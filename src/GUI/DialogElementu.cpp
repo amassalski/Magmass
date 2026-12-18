@@ -175,6 +175,15 @@ void DialogElementu::UtworzKontrole(LogikaMagazynu& logika) {
     siatka->Add(new wxStaticText(this, wxID_ANY, TR("Cena jednostkowa")), 0, wxALIGN_CENTER_VERTICAL);
     siatka->Add(cena, 0);
 
+    stWartoscPozycji = new wxStaticText(this, wxID_ANY, wxString::FromUTF8("\xE2\x80\x94"));
+    siatka->Add(new wxStaticText(this, wxID_ANY, TR("Wartość pozycji (ilość × cena)")), 0, wxALIGN_CENTER_VERTICAL);
+    siatka->Add(stWartoscPozycji, 0, wxALIGN_CENTER_VERTICAL);
+    scIlosc->Bind(wxEVT_SPINCTRL, [this](wxSpinEvent&) { OdswiezWartoscPozycji(); });
+    scIlosc->Bind(wxEVT_TEXT, [this](wxCommandEvent& e) { OdswiezWartoscPozycji(); e.Skip(); });
+    tcCena->Bind(wxEVT_TEXT, [this](wxCommandEvent& e) { OdswiezWartoscPozycji(); e.Skip(); });
+    cbWaluta->Bind(wxEVT_TEXT, [this](wxCommandEvent& e) { OdswiezWartoscPozycji(); e.Skip(); });
+    cbWaluta->Bind(wxEVT_COMBOBOX, [this](wxCommandEvent& e) { OdswiezWartoscPozycji(); e.Skip(); });
+
     dodaj(TR("Datasheet (adres)"), tcDatasheet, 1);
     {
         wxBoxSizer* zdjecie = new wxBoxSizer(wxHORIZONTAL);
@@ -234,6 +243,7 @@ void DialogElementu::WypelnijKontrole() {
     tcDatasheet->SetValue(TekstZUTF8(element_.datasheetUrl));
     tcZdjecie->SetValue(TekstZUTF8(element_.zdjecieSciezka));
     tcTagi->SetValue(TekstZUTF8(element_.tagi));
+    OdswiezWartoscPozycji();
     tcTolerancja->SetValue(TekstZUTF8(element_.tolerancja));
     tcParametry->SetValue(TekstZUTF8(element_.parametry));
     cbKontener->SetValue(TekstZUTF8(element_.kontener));
@@ -388,13 +398,30 @@ void DialogElementu::OnOK(wxCommandEvent& event) {
 }
 
 // ===========================================================================
+// DialogElementu: wartość pozycji
+// ---------------------------------------------------------------------------
+
+void DialogElementu::OdswiezWartoscPozycji() {
+    if (!stWartoscPozycji || !tcCena || !scIlosc || !cbWaluta) return;
+    double cena = 0;
+    const wxString t = tcCena->GetValue().Strip(wxString::both);
+    if (t.empty() || !tekstNaLiczbe(t.utf8_string(), cena) || cena < 0) {
+        stWartoscPozycji->SetLabel(wxString::FromUTF8("\xE2\x80\x94"));
+        return;
+    }
+    const double wartosc = cena * static_cast<double>(scIlosc->GetValue());
+    stWartoscPozycji->SetLabel(TekstZUTF8(liczbaNaTekstPolski(wartosc, 2, 2)) + " " + cbWaluta->GetValue());
+}
+
+// ---------------------------------------------------------------------------
 // DialogZmianyIlosci
 // ===========================================================================
 
-DialogZmianyIlosci::DialogZmianyIlosci(wxWindow* parent, const wxString& symbol, int aktualnaIlosc)
+DialogZmianyIlosci::DialogZmianyIlosci(wxWindow* parent, const wxString& symbol, int aktualnaIlosc,
+                                       std::optional<double> cena, const wxString& waluta)
     : wxDialog(parent, wxID_ANY, TR("Zmiana stanu magazynowego"), wxDefaultPosition, wxDefaultSize,
                wxDEFAULT_DIALOG_STYLE),
-      aktualna_(aktualnaIlosc) {
+      aktualna_(aktualnaIlosc), cena_(cena), waluta_(waluta) {
     wxBoxSizer* glowny = new wxBoxSizer(wxVERTICAL);
 
     wxStaticText* stSymbol = new wxStaticText(this, wxID_ANY, symbol);
@@ -469,7 +496,12 @@ void DialogZmianyIlosci::Aktualizuj() {
     } else if (po < 0) {
         stPodsumowanie->SetLabel(TR("Za mało sztuk: stan nie może być ujemny."));
     } else {
-        stPodsumowanie->SetLabel(TR("Stan po zmianie: ") + wxString::Format("%lld", po));
+        wxString t = TR("Stan po zmianie: ") + wxString::Format("%lld", po);
+        if (cena_) {
+            const wxString w = waluta_.empty() ? wxString("PLN") : waluta_;
+            t += TR("  (wartość pozycji: ") + TekstZUTF8(liczbaNaTekstPolski(*cena_ * static_cast<double>(po), 2, 2)) + " " + w + ")";
+        }
+        stPodsumowanie->SetLabel(t);
     }
 }
 

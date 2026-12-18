@@ -6,6 +6,7 @@
 // Uwaga: test wykonuje skrypty SQL na wskazanej bazie i tworzy w niej dane
 // testowe (sprząta po sobie). Używaj osobnej bazy testowej.
 
+#include "BazaDanych/KopiaBazy.h"
 #include "BazaDanych/ManagerBazyDanych.h"
 #include "Eksport/EksportCSV.h"
 #include "Import/ImportKategorii.h"
@@ -39,6 +40,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 
 namespace fs = std::filesystem;
 
@@ -419,6 +421,30 @@ static void testMagazynu(const fs::path& tmp) {
     CHECK(dziecko.has_value());
     auto druga = logika.dodajKategorie(std::nullopt, "TEST_Druga");
     CHECK(druga.has_value());
+    // wyzwalacz wartości pozycji: ilość × cena, przeliczana przy zmianie ilości i ceny
+    {
+        CHECK(m.wykonaj("INSERT INTO tbl_elementy (symbol, ilosc_dostepna, cena_jednostkowa) VALUES ('TEST_WARTOSC', 10, 0.35)"));
+        auto w = m.zapytanie("SELECT wartosc_pozycji::text FROM tbl_elementy WHERE symbol = 'TEST_WARTOSC'");
+        CHECK(w && w->tekst(0, 0) == "3.50");
+        CHECK(m.wykonaj("UPDATE tbl_elementy SET ilosc_dostepna = 25 WHERE symbol = 'TEST_WARTOSC'"));
+        w = m.zapytanie("SELECT wartosc_pozycji::text FROM tbl_elementy WHERE symbol = 'TEST_WARTOSC'");
+        CHECK(w && w->tekst(0, 0) == "8.75");
+        CHECK(m.wykonaj("UPDATE tbl_elementy SET cena_jednostkowa = NULL WHERE symbol = 'TEST_WARTOSC'"));
+        w = m.zapytanie("SELECT wartosc_pozycji IS NULL FROM tbl_elementy WHERE symbol = 'TEST_WARTOSC'");
+        CHECK(w && w->logiczna(0, 0));
+        m.wykonaj("DELETE FROM tbl_elementy WHERE symbol = 'TEST_WARTOSC'");
+    }
+    // wyzwalacz numeracji: wiersz z jawnym, większym id podciąga sekwencję, więc kolejne dodanie z programu się udaje
+    CHECK(m.wykonaj("INSERT INTO tbl_kategorie (id, nazwa) VALUES (900000, 'TEST_JawneId')"));
+    auto poJawnym = logika.dodajKategorie(std::nullopt, "TEST_PoJawnymId");
+    CHECK(poJawnym.has_value() && *poJawnym > 900000);
+    if (poJawnym) CHECK(logika.usunKategorie(*poJawnym));
+    m.wykonaj("DELETE FROM tbl_kategorie WHERE id = 900000");
+    // numeracja id cofnięta względem danych (np. po imporcie z jawnymi numerami): dodanie musi się udać mimo to
+    CHECK(m.wykonaj("SELECT setval('tbl_kategorie_id_seq', 1, false)"));
+    auto poCofnieciu = logika.dodajKategorie(std::nullopt, "TEST_PoCofnieciuNumeracji");
+    CHECK(poCofnieciu.has_value());
+    if (poCofnieciu) CHECK(logika.usunKategorie(*poCofnieciu));
     CHECK(!logika.dodajKategorie(std::nullopt, "TEST_Glowna"));                 // duplikat
     CHECK(logika.pobierzBlad().find("już istnieje") != std::string::npos);
     CHECK(!logika.dodajKategorie(std::nullopt, "test_glowna"));                 // wielkość liter bez znaczenia
@@ -2337,6 +2363,74 @@ static void testZbiorczych(const fs::path&) {
     sprzatanie();
 }
 
+
+static void testKopiiBazy(const fs::path& tmp) {
+    std::cout << "== kopia i przywracanie bazy\n";
+    ManagerBazyDanych& m = ManagerBazyDanych::pobierz();
+    if (!m.czyPolaczony()) CHECK(m.polacz());
+    CHECK(m.inicjalizujBaze());
+    PolaczenieBazy* p = m.pobierzPolaczenie();
+    CHECK(p != nullptr);
+    if (!p) return;
+    m.wykonaj("DELETE FROM tbl_serwis WHERE urzadzenie LIKE 'TESTK %'");
+    CHECK(m.wykonaj("INSERT INTO tbl_serwis (urzadzenie, uwagi) VALUES ('TESTK Zażółć gęślą jaźń', E'tab\\tnowa\\nlinia \\\\ ukośnik')"));
+    CHECK(m.wykonaj("INSERT INTO tbl_serwis_czesci (id_serwisu, nazwa, ilosc) SELECT id, 'TESTK część', 2.5 FROM tbl_serwis WHERE urzadzenie = 'TESTK Zażółć gęślą jaźń'"));
+    auto liczba = [&](const std::string& sql) { auto r = m.zapytanie(sql); return r ? r->liczba(0, 0) : -1; };
+    const long long wSerwisie = liczba("SELECT count(*) FROM tbl_serwis");
+    const long long wCzesciach = liczba("SELECT count(*) FROM tbl_serwis_czesci");
+    const long long wElementach = liczba("SELECT count(*) FROM tbl_elementy");
+    const long long wKategoriach = liczba("SELECT count(*) FROM tbl_kategorie");
+    const std::string plik = (tmp / "kopia_test.mmkopia").string();
+    int wywolania = 0;
+    WynikKopii k = KopiaBazy::utworz(*p, plik, "test", ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU, [&](const std::string&, int, int) { ++wywolania; });
+    if (!k.ok) std::cerr << "  kopia: " << k.blad << "\n";
+    CHECK(k.ok && k.tabele >= 20 && k.wiersze > 0 && k.bajty > 0 && wywolania == k.tabele && fs::exists(plik) && !fs::exists(plik + ".tmp"));
+    NaglowekKopii n;
+    std::string blad;
+    CHECK(KopiaBazy::sprawdz(plik, n, blad) && n.schemat == ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU && n.program == "test" && n.tabele == k.tabele);
+    CHECK(KopiaBazy::proponowanaNazwa("dm test", 0).find("Magmass-kopia-dm_test-") == 0);
+
+    // zmiany po kopii: usunięcie, dopisanie, śmieci w numeracji
+    CHECK(m.wykonaj("DELETE FROM tbl_serwis WHERE urzadzenie LIKE 'TESTK %'"));
+    CHECK(m.wykonaj("INSERT INTO tbl_serwis (urzadzenie) VALUES ('TESTK po kopii')"));
+    CHECK(m.wykonaj("DELETE FROM tbl_kategorie WHERE id IN (SELECT id FROM tbl_kategorie ORDER BY id DESC LIMIT 1)") || true);
+    WynikKopii w = KopiaBazy::przywroc(*p, plik, ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU);
+    if (!w.ok) std::cerr << "  przywracanie: " << w.blad << "\n";
+    CHECK(w.ok && w.tabele == k.tabele && w.wiersze == k.wiersze);
+    CHECK(liczba("SELECT count(*) FROM tbl_serwis") == wSerwisie);
+    CHECK(liczba("SELECT count(*) FROM tbl_serwis_czesci") == wCzesciach);
+    CHECK(liczba("SELECT count(*) FROM tbl_elementy") == wElementach);
+    CHECK(liczba("SELECT count(*) FROM tbl_kategorie") == wKategoriach);
+    CHECK(liczba("SELECT count(*) FROM tbl_serwis WHERE urzadzenie = 'TESTK po kopii'") == 0);
+    auto wiersz = m.zapytanie("SELECT urzadzenie, uwagi FROM tbl_serwis WHERE urzadzenie LIKE 'TESTK %'");
+    CHECK(wiersz && wiersz->liczbaWierszy() == 1 && wiersz->tekst(0, 0) == "TESTK Zażółć gęślą jaźń" && wiersz->tekst(0, 1) == "tab\tnowa\nlinia \\ ukośnik");
+    CHECK(liczba("SELECT count(*) FROM tbl_serwis_czesci c JOIN tbl_serwis s ON s.id = c.id_serwisu WHERE c.nazwa = 'TESTK część' AND c.ilosc = 2.5") == 1);
+    // numeracja: nowy wpis dostaje identyfikator większy od wszystkich istniejących
+    CHECK(m.wykonaj("INSERT INTO tbl_serwis (urzadzenie) VALUES ('TESTK nowy po przywróceniu')"));
+    CHECK(liczba("SELECT count(*) FROM tbl_serwis WHERE urzadzenie = 'TESTK nowy po przywróceniu' AND id = (SELECT max(id) FROM tbl_serwis)") == 1);
+
+    // uszkodzony plik: zmieniony bajt, ucięty plik, obcy plik, kopia z nowszej struktury
+    std::string tresc;
+    { std::ifstream f(plik, std::ios::binary); std::ostringstream ss; ss << f.rdbuf(); tresc = ss.str(); }
+    const std::string zly = (tmp / "zly.mmkopia").string();
+    auto zapisz = [&](const std::string& t) { std::ofstream f(zly, std::ios::binary | std::ios::trunc); f << t; };
+    std::string zmieniony = tresc;
+    zmieniony[zmieniony.size() / 2] ^= 0x01;
+    zapisz(zmieniony);
+    CHECK(!KopiaBazy::sprawdz(zly, n, blad));
+    CHECK(!KopiaBazy::przywroc(*p, zly, ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU).ok);
+    zapisz(tresc.substr(0, tresc.size() - 30));
+    CHECK(!KopiaBazy::sprawdz(zly, n, blad));
+    zapisz("to nie jest kopia\n");
+    CHECK(!KopiaBazy::sprawdz(zly, n, blad) && blad.find("nie jest plik kopii") != std::string::npos);
+    CHECK(!KopiaBazy::przywroc(*p, plik, ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU - 1).ok);
+    CHECK(!KopiaBazy::przywroc(*p, (tmp / "nie_ma.mmkopia").string(), ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU).ok);
+    // po nieudanych próbach dane są nietknięte
+    CHECK(liczba("SELECT count(*) FROM tbl_serwis WHERE urzadzenie = 'TESTK nowy po przywróceniu'") == 1);
+
+    m.wykonaj("DELETE FROM tbl_serwis WHERE urzadzenie LIKE 'TESTK %'");
+}
+
 int main() {
     const fs::path tmp = fs::temp_directory_path() / "dm_test_tmp";
     fs::remove_all(tmp);
@@ -2358,6 +2452,7 @@ int main() {
     testMetadanychKsiazek(tmp);
     testNarzedzi(tmp);
     testSerwisu(tmp);
+    testKopiiBazy(tmp);
     testZbiorczych(tmp);
     testNazwObiektow(tmp);
 

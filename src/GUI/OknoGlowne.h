@@ -14,6 +14,8 @@
 #include <wx/frame.h>
 #include <wx/splitter.h>
 #include <wx/notebook.h>
+#include <wx/timer.h>
+#include <wx/utils.h>
 
 #include <string>
 #include <thread>
@@ -50,6 +52,8 @@ private:
         ID_USTAWIENIA_POLACZENIA,
         ID_INICJALIZUJ_BAZE,
         ID_INFO_O_BAZIE,
+        ID_KOPIA_BAZY,
+        ID_PRZYWROC_BAZE,
         ID_USTAWIENIA_APLIKACJI,
         ID_ELEMENT_NOWY,
         ID_ELEMENT_EDYTUJ,
@@ -151,6 +155,8 @@ private:
     void OnUstawieniaPolaczenia(wxCommandEvent& event);
     void OnInicjalizujBaze(wxCommandEvent& event);
     void OnInfoOBazie(wxCommandEvent& event);
+    void OnKopiaBazy(wxCommandEvent& event);
+    void OnPrzywrocBaze(wxCommandEvent& event);
     void OnUstawieniaAplikacji(wxCommandEvent& event);
     void OnOProgramie(wxCommandEvent& event);
     /// Pobiera plik wersja.txt z GitHuba i porównuje z DM_VERSION; @p cicho = bez komunikatów, gdy nie ma nowszej
@@ -194,6 +200,14 @@ private:
     void OnSzukaj(wxCommandEvent& event);
     void OnPokazDziennik(wxCommandEvent& event);
     void OnAktualizujMenu(wxUpdateUIEvent& event);
+
+    // Skanowanie naklejek serwisowych: czytnik wpisuje "MMS<numer>" jak klawiatura (szybko, kończy Enterem albo
+    // krótką przerwą); rozpoznany kod otwiera wpis serwisowy niezależnie od tego, gdzie jest fokus.
+    void OnKlawiszSkanera(wxKeyEvent& event);
+    void WykonajSkanSerwisu();
+    std::string skanBufor_;
+    long long skanOstatniKlawisz_ = 0;
+    wxTimer skanCzas_;
 
     // Logika
     void Polacz();

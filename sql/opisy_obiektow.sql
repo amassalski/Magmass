@@ -207,6 +207,7 @@ BEGIN
         ('tbl_sklepy', 'uzytkownik_mod', 'Nazwa użytkownika, który ostatnio zmienił wiersz'),
         ('tbl_sklepy', 'uwagi', 'Dowolne uwagi użytkownika'),
         ('tbl_elementy', NULL::text, 'Elementy magazynu (części elektroniczne): dane katalogowe, miejsce przechowywania i stan'),
+        ('tbl_elementy', 'wartosc_pozycji', 'Wartość pozycji = ilość dostępna × cena jednostkowa (liczy wyzwalacz; NULL bez ceny)'),
         ('tbl_elementy', 'id_kategorii', 'Kategoria elementu (tbl_kategorie)'),
         ('tbl_elementy', 'symbol', 'Symbol / oznaczenie elementu, np. BC547B'),
         ('tbl_elementy', 'symbol_producenta', 'Numer katalogowy producenta (MPN)'),
@@ -584,6 +585,8 @@ COMMENT ON FUNCTION public.fn_ustaw_zmieniono() IS 'Trigger: ustawia kolumnę zm
 COMMENT ON FUNCTION public.fn_kategorie_sciezka() IS 'Trigger: liczy ścieżkę ltree i poziom kategorii oraz pilnuje, by kategoria nie była własnym potomkiem';
 COMMENT ON FUNCTION public.fn_kategorie_potomkowie() IS 'Trigger: po przeniesieniu kategorii przelicza ścieżki jej potomków';
 COMMENT ON FUNCTION public.fn_dodaj_kategorie_jesli_brak(bigint, character varying, character varying) IS 'Dodaje kategorię, jeśli jeszcze nie istnieje; zwraca jej id';
+COMMENT ON FUNCTION public.fn_synchronizuj_numeracje() IS 'Wyzwalacz: gdy wstawiono wiersz z jawnym id większym niż stan sekwencji, podciąga sekwencję (numeracja zawsze aktualna)';
+COMMENT ON FUNCTION public.fn_wartosc_pozycji() IS 'Wyzwalacz: liczy wartość pozycji magazynowej (ilość dostępna × cena jednostkowa)';
 COMMENT ON FUNCTION public.fn_utworz_link_sklepu(bigint, character varying, character varying) IS 'Buduje adres wyszukiwania elementu w sklepie';
 COMMENT ON FUNCTION public.fn_tworz_domyslne_linki_sklepow() IS 'Trigger: po dodaniu elementu tworzy linki do najważniejszych sklepów (maks. 5)';
 COMMENT ON FUNCTION public.fn_jeden_domyslny_sklep() IS 'Trigger: utrzymuje najwyżej jeden domyślny link sklepu na element';

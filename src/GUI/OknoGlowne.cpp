@@ -1,4 +1,7 @@
 #include "OknoGlowne.h"
+#include "../Narzedzia/KodSerwisu.h"
+#include <wx/timer.h>
+#include <wx/srchctrl.h>
 #include <libpq-fe.h>
 #include "DialogOProgramie.h"
 #include "DialogPolaczenia.h"
@@ -32,6 +35,7 @@
 #include "PanelKsiazek.h"
 #include "PanelNarzedzi.h"
 #include "PanelSerwisu.h"
+#include "../BazaDanych/KopiaBazy.h"
 #include "../BazaDanych/ManagerBazyDanych.h"
 #include "UstawieniaOkna.h"
 #include "../Eksport/EksportCSV.h"
@@ -44,6 +48,11 @@
 
 #include <wx/datetime.h>
 #include <wx/filedlg.h>
+#include <wx/filename.h>
+#include <ctime>
+#include <wx/progdlg.h>
+#include <wx/stdpaths.h>
+#include <wx/wupdlock.h>
 #include <wx/utils.h>
 #include <wx/weakref.h>
 
@@ -167,6 +176,8 @@ OknoGlowne::OknoGlowne(const wxString& title)
     Bind(wxEVT_MENU, &OknoGlowne::OnUstawieniaPolaczenia, this, ID_USTAWIENIA_POLACZENIA);
     Bind(wxEVT_MENU, &OknoGlowne::OnInicjalizujBaze, this, ID_INICJALIZUJ_BAZE);
     Bind(wxEVT_MENU, &OknoGlowne::OnInfoOBazie, this, ID_INFO_O_BAZIE);
+    Bind(wxEVT_MENU, &OknoGlowne::OnKopiaBazy, this, ID_KOPIA_BAZY);
+    Bind(wxEVT_MENU, &OknoGlowne::OnPrzywrocBaze, this, ID_PRZYWROC_BAZE);
     Bind(wxEVT_MENU, &OknoGlowne::OnUstawieniaAplikacji, this, ID_USTAWIENIA_APLIKACJI);
     Bind(wxEVT_MENU, &OknoGlowne::OnOProgramie, this, wxID_ABOUT);
     Bind(wxEVT_MENU, [](wxCommandEvent&) { PomocGUI::PokazPomocDlaFokusu(); }, wxID_HELP);
@@ -199,6 +210,9 @@ OknoGlowne::OknoGlowne(const wxString& title)
         Bind(wxEVT_MENU, &OknoGlowne::OnKatalog, this, id);
         Bind(wxEVT_UPDATE_UI, &OknoGlowne::OnAktualizujMenu, this, id);
     }
+    skanCzas_.SetOwner(this);
+    Bind(wxEVT_CHAR_HOOK, &OknoGlowne::OnKlawiszSkanera, this);
+    Bind(wxEVT_TIMER, [this](wxTimerEvent&) { if (KodSerwisu::idZKodu(skanBufor_)) WykonajSkanSerwisu(); });
     Bind(wxEVT_MENU, &OknoGlowne::OnEtykiety, this, ID_ETYKIETY);
     Bind(wxEVT_MENU, &OknoGlowne::OnOdczytKodu, this, ID_ODCZYT_KODU);
     Bind(wxEVT_MENU, &OknoGlowne::OnGeneratorSzeregow, this, ID_GENERATOR_SZEREGOW);
@@ -239,7 +253,7 @@ OknoGlowne::OknoGlowne(const wxString& title)
         Bind(wxEVT_UPDATE_UI, &OknoGlowne::OnAktualizujMenu, this, id);
     }
     for (int id : {(int)ID_POLACZ, (int)ID_ROZLACZ, (int)ID_INICJALIZUJ_BAZE, (int)ID_INFO_O_BAZIE,
-                   (int)ID_USTAWIENIA_POLACZENIA}) {
+                   (int)ID_KOPIA_BAZY, (int)ID_PRZYWROC_BAZE, (int)ID_USTAWIENIA_POLACZENIA}) {
         Bind(wxEVT_UPDATE_UI, &OknoGlowne::OnAktualizujMenu, this, id);
     }
 
@@ -286,6 +300,9 @@ void OknoGlowne::UtworzMenu() {
     DodajPozycje(menuBaza, ID_USTAWIENIA_POLACZENIA, TR("&Ustawienia połączenia..."), "ustawienia");
     DodajPozycje(menuBaza, ID_INICJALIZUJ_BAZE, TR("U&twórz / zaktualizuj strukturę bazy..."), "baza_struktura");
     DodajPozycje(menuBaza, ID_INFO_O_BAZIE, TR("&Informacje o bazie..."), "info");
+    menuBaza->AppendSeparator();
+    DodajPozycje(menuBaza, ID_KOPIA_BAZY, TR("Zapisz &kopię bazy danych..."), "baza");
+    DodajPozycje(menuBaza, ID_PRZYWROC_BAZE, TR("Prz&ywróć bazę z kopii..."), "baza");
 
     wxMenu* menuMagazyn = new wxMenu;
     DodajPozycje(menuMagazyn, ID_ELEMENT_NOWY, TR("&Nowy element...\tCtrl+N"), "nowy");
@@ -432,6 +449,8 @@ void OknoGlowne::OnAktualizujMenu(wxUpdateUIEvent& event) {
         case ID_ROZLACZ:
         case ID_INICJALIZUJ_BAZE:
         case ID_INFO_O_BAZIE:
+        case ID_KOPIA_BAZY:
+        case ID_PRZYWROC_BAZE:
             event.Enable(!laczenie && polaczony);
             break;
         case ID_USTAWIENIA_POLACZENIA:
@@ -705,6 +724,109 @@ void OknoGlowne::OnInfoOBazie(wxCommandEvent&) {
     wxMessageBox(tekst, TR("Informacje o bazie"), wxOK | wxICON_INFORMATION, this);
 }
 
+void OknoGlowne::OnKopiaBazy(wxCommandEvent&) {
+    ManagerBazyDanych& manager = ManagerBazyDanych::pobierz();
+    PolaczenieBazy* polaczenie = manager.pobierzPolaczenie();
+    if (!polaczenie || !manager.czyBazaZainicjalizowana()) {
+        wxMessageBox(TR("Baza nie zawiera struktury programu, więc nie ma czego kopiować."), TR("Kopia bazy danych"),
+                     wxOK | wxICON_INFORMATION, this);
+        return;
+    }
+    const std::string nazwa = KopiaBazy::proponowanaNazwa(manager.pobierzUstawienia().bazaDanych, std::time(nullptr));
+    wxFileDialog dlg(this, TR("Zapisz kopię bazy danych"), wxStandardPaths::Get().GetDocumentsDir(), wxString::FromUTF8(nazwa),
+                     TR("Kopia bazy Magmass (*.mmkopia)|*.mmkopia"), wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+    if (dlg.ShowModal() != wxID_OK) return;
+    wxString plik = dlg.GetPath();
+    if (!plik.Lower().EndsWith(".mmkopia")) plik += ".mmkopia";
+
+    WynikKopii wynik;
+    {
+        wxProgressDialog postep(TR("Kopia bazy danych"), TR("Zapisywanie..."), 100, this, wxPD_APP_MODAL | wxPD_AUTO_HIDE);
+        wxBusyCursor zajety;
+        wynik = KopiaBazy::utworz(*polaczenie, std::string(plik.ToUTF8()), DM_VERSION, ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU,
+                                  [&](const std::string& tabela, int nr, int razem) {
+                                      postep.Update(razem > 0 ? nr * 100 / razem : 0, TR("Tabela: ") + TekstZUTF8(tabela));
+                                  });
+    }
+    if (!wynik.ok) {
+        wxMessageBox(TR("Kopia nie została zapisana.\n\n") + TekstZUTF8(wynik.blad), TR("Kopia bazy danych"), wxOK | wxICON_ERROR, this);
+        Zapisz(TR("Kopia bazy danych: błąd: ") + TekstZUTF8(wynik.blad));
+        return;
+    }
+    const wxString opis = wxString::Format(TR("Zapisano kopię bazy: %d tabel, %lld wierszy, %.1f MB."), wynik.tabele, wynik.wiersze,
+                                           wynik.bajty / 1048576.0);
+    Zapisz(opis + " " + plik);
+    wxMessageBox(opis + "\n\n" + plik + "\n\n" +
+                     TR("Plik zawiera wszystkie dane programu (bez hasła do bazy). Przechowuj go w bezpiecznym miejscu, najlepiej poza tym komputerem."),
+                 TR("Kopia bazy danych"), wxOK | wxICON_INFORMATION, this);
+}
+
+void OknoGlowne::OnPrzywrocBaze(wxCommandEvent&) {
+    ManagerBazyDanych& manager = ManagerBazyDanych::pobierz();
+    PolaczenieBazy* polaczenie = manager.pobierzPolaczenie();
+    if (!polaczenie) return;
+    wxFileDialog dlg(this, TR("Wybierz kopię bazy do przywrócenia"), wxStandardPaths::Get().GetDocumentsDir(), wxEmptyString,
+                     TR("Kopia bazy Magmass (*.mmkopia)|*.mmkopia|Wszystkie pliki (*.*)|*.*"), wxFD_OPEN | wxFD_FILE_MUST_EXIST);
+    if (dlg.ShowModal() != wxID_OK) return;
+    const wxString plik = dlg.GetPath();
+
+    NaglowekKopii naglowek;
+    std::string blad;
+    if (!KopiaBazy::sprawdz(std::string(plik.ToUTF8()), naglowek, blad)) {
+        wxMessageBox(TR("Tego pliku nie można przywrócić.\n\n") + TekstZUTF8(blad), TR("Przywracanie bazy"), wxOK | wxICON_ERROR, this);
+        return;
+    }
+    if (naglowek.schemat > ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU) {
+        wxMessageBox(TR("Kopia pochodzi z nowszej wersji programu. Zaktualizuj Magmass i spróbuj ponownie."), TR("Przywracanie bazy"),
+                     wxOK | wxICON_ERROR, this);
+        return;
+    }
+    const wxString pytanie = TR("Przywrócenie ZASTĄPI wszystkie dane w bazie „") + TekstZUTF8(manager.pobierzUstawienia().bazaDanych) +
+                             TR("” danymi z kopii:\n\n") + TR("data kopii: ") + TekstZUTF8(naglowek.data) + "\n" + TR("baza źródłowa: ") +
+                             TekstZUTF8(naglowek.baza) + "\n" + TR("wersja programu: ") + TekstZUTF8(naglowek.program) + "\n\n" +
+                             TR("Dane wprowadzone po utworzeniu kopii zostaną utracone. Przed zmianą program zapisze kopię bezpieczeństwa "
+                                "obecnych danych obok wybranego pliku.\n\nKontynuować?");
+    if (wxMessageBox(pytanie, TR("Przywracanie bazy"), wxYES_NO | wxNO_DEFAULT | wxICON_EXCLAMATION, this) != wxYES) return;
+
+    wxBusyCursor zajety;
+    if (!manager.czyBazaZainicjalizowana() && !manager.inicjalizujBaze()) {
+        wxMessageBox(TR("Nie udało się utworzyć struktury bazy: ") + TekstZUTF8(manager.pobierzBlad()), TR("Przywracanie bazy"),
+                     wxOK | wxICON_ERROR, this);
+        return;
+    }
+    // kopia bezpieczeństwa obecnych danych: bez niej nie zmieniamy bazy
+    const wxFileName fn(plik);
+    wxString nazwaZapasu = wxString::FromUTF8(KopiaBazy::proponowanaNazwa(manager.pobierzUstawienia().bazaDanych, std::time(nullptr)));
+    nazwaZapasu.Replace("Magmass-kopia-", "Magmass-przed-przywroceniem-", false);
+    const wxString bezpieczna = fn.GetPath() + wxFileName::GetPathSeparator() + nazwaZapasu;
+    const WynikKopii zapas = KopiaBazy::utworz(*polaczenie, std::string(bezpieczna.ToUTF8()), DM_VERSION, manager.wersjaSchematu() > 0 ? manager.wersjaSchematu() : ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU);
+    if (!zapas.ok) {
+        wxMessageBox(TR("Nie udało się zapisać kopii bezpieczeństwa, więc baza nie została zmieniona.\n\n") + TekstZUTF8(zapas.blad),
+                     TR("Przywracanie bazy"), wxOK | wxICON_ERROR, this);
+        return;
+    }
+    WynikKopii wynik;
+    {
+        wxProgressDialog postep(TR("Przywracanie bazy"), TR("Wczytywanie..."), 100, this, wxPD_APP_MODAL | wxPD_AUTO_HIDE);
+        wynik = KopiaBazy::przywroc(*polaczenie, std::string(plik.ToUTF8()), ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU,
+                                    [&](const std::string& tabela, int nr, int razem) {
+                                        postep.Update(razem > 0 ? nr * 100 / razem : 0, TR("Tabela: ") + TekstZUTF8(tabela));
+                                    });
+    }
+    if (!wynik.ok) {
+        wxMessageBox(TR("Przywracanie nie powiodło się, baza została bez zmian.\n\n") + TekstZUTF8(wynik.blad) + "\n\n" +
+                         TR("Kopia bezpieczeństwa: ") + bezpieczna,
+                     TR("Przywracanie bazy"), wxOK | wxICON_ERROR, this);
+        Zapisz(TR("Przywracanie bazy: błąd: ") + TekstZUTF8(wynik.blad));
+        return;
+    }
+    if (naglowek.schemat < ManagerBazyDanych::WYMAGANA_WERSJA_SCHEMATU) manager.inicjalizujBaze();   // kopia ze starszej struktury: dołóż nowe elementy
+    OdswiezDane();
+    Zapisz(TekstZUTF8(wynik.raport));
+    wxMessageBox(TekstZUTF8(wynik.raport) + "\n\n" + TR("Kopia bezpieczeństwa poprzednich danych: ") + bezpieczna, TR("Przywracanie bazy"),
+                 wxOK | wxICON_INFORMATION, this);
+}
+
 void OknoGlowne::OnUstawieniaAplikacji(wxCommandEvent&) {
     DialogUstawien dialog(this);
     dialog.ShowModal();
@@ -736,6 +858,54 @@ void OknoGlowne::OnKategoriaUsun(wxCommandEvent&) { panelKategorii->UsunKategori
 
 void OknoGlowne::OnOdswiez(wxCommandEvent&) {
     OdswiezDane();
+}
+
+void OknoGlowne::OnKlawiszSkanera(wxKeyEvent& e) {
+    const long long teraz = wxGetLocalTimeMillis().GetValue();
+    if (teraz - skanOstatniKlawisz_ > 90) skanBufor_.clear();   // czytnik wpisuje znaki co kilka ms; wolniejsze pisanie zaczyna od nowa
+    skanOstatniKlawisz_ = teraz;
+    const int klawisz = e.GetKeyCode();
+    if (klawisz == WXK_RETURN || klawisz == WXK_NUMPAD_ENTER) {
+        if (KodSerwisu::idZKodu(skanBufor_)) {
+            skanCzas_.Stop();
+            WykonajSkanSerwisu();
+            return;                                            // Enter z czytnika nie trafia dalej
+        }
+        skanBufor_.clear();
+        e.Skip();
+        return;
+    }
+    const int znak = e.GetUnicodeKey();
+    if (znak >= 32 && znak < 127 && !e.ControlDown() && !e.AltDown()) {
+        skanBufor_ += static_cast<char>(znak);
+        if (KodSerwisu::idZKodu(skanBufor_)) skanCzas_.StartOnce(180);   // czytnik bez Enter: wystarczy przerwa
+        else skanCzas_.Stop();
+        if (!KodSerwisu::poczatekKodu(skanBufor_)) skanBufor_.clear();
+    }
+    e.Skip();
+}
+
+void OknoGlowne::WykonajSkanSerwisu() {
+    const auto id = KodSerwisu::idZKodu(skanBufor_);
+    skanBufor_.clear();
+    if (!id) return;
+    // znaki kodu zdążyły trafić do pola tekstowego z fokusem: usuwamy je, żeby nie zostawiać śmieci w polu szukania
+    wxWindow* fokus = FindFocus();
+    if (auto* pole = dynamic_cast<wxTextCtrl*>(fokus)) {
+        if (KodSerwisu::idZKodu(pole->GetValue().utf8_string())) pole->Clear();
+    } else if (auto* szuk = dynamic_cast<wxSearchCtrl*>(fokus)) {
+        if (KodSerwisu::idZKodu(szuk->GetValue().utf8_string())) szuk->Clear();
+    }
+    const long long numer = *id;
+    CallAfter([this, numer] {
+        if (!bazaGotowa) {
+            wxMessageBox(TR("Najpierw połącz się z bazą danych, żeby otworzyć wpis z naklejki."), TR("Serwis"),
+                         wxOK | wxICON_INFORMATION, this);
+            return;
+        }
+        PokazSerwis();
+        panelSerwisu->OtworzPoNumerze(numer);
+    });
 }
 
 void OknoGlowne::OnSzukaj(wxCommandEvent&) {

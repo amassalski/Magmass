@@ -1,4 +1,5 @@
 #include "LogikaMagazynu.h"
+#include "../BazaDanych/KopiaBazy.h"
 #include <cctype>
 
 #include <algorithm>
@@ -32,7 +33,7 @@ Parametr idParametr(const std::optional<long long>& id) {
 const char* KOLUMNY_ELEMENTU =
     "e.id, e.id_kategorii, e.symbol, e.symbol_producenta, e.producent, e.opis, e.wartosc, "
     "e.jednostka, e.obudowa, e.datasheet_url, e.zdjecie_sciezka, e.ilosc_dostepna, "
-    "e.ilosc_minimalna, e.cena_jednostkowa, e.waluta, e.tagi, e.kontener, e.szuflada, e.przegroda, e.tolerancja, e.parametry, e.czy_aktywny";
+    "e.ilosc_minimalna, e.cena_jednostkowa, e.waluta, e.tagi, e.kontener, e.szuflada, e.przegroda, e.tolerancja, e.parametry, e.czy_aktywny, e.wartosc_pozycji";
 
 Element elementZWiersza(const WynikSQL& w, int i) {
     Element e;
@@ -52,6 +53,10 @@ Element elementZWiersza(const WynikSQL& w, int i) {
     e.iloscMinimalna = static_cast<int>(w.liczba(i, w.indeksKolumny("ilosc_minimalna")));
     const int cena = w.indeksKolumny("cena_jednostkowa");
     if (!w.czyNull(i, cena)) e.cena = w.rzeczywista(i, cena);
+    {
+        const int wp = w.indeksKolumny("wartosc_pozycji");
+        if (wp >= 0 && !w.czyNull(i, wp)) e.wartoscPozycji = w.rzeczywista(i, wp);
+    }
     e.waluta = w.tekst(i, "waluta");
     e.tagi = w.tekst(i, "tagi");
     e.kontener = w.tekst(i, "kontener");
@@ -193,10 +198,18 @@ std::optional<long long> LogikaMagazynu::dodajKategorie(std::optional<long long>
     PolaczenieBazy* pol = polaczenie();
     if (!pol) return std::nullopt;
 
-    auto wynik = pol->zapytanie(
-        "INSERT INTO tbl_kategorie (id_rodzica, nazwa, opis, uzytkownik_dod, uzytkownik_mod) "
-        "VALUES ($1::bigint, $2, $3, $4, $4) RETURNING id",
-        {idParametr(idRodzica), n, tekstLubNull(opis), pol->uzytkownik()});
+    auto wstaw = [&]() {
+        return pol->zapytanie(
+            "INSERT INTO tbl_kategorie (id_rodzica, nazwa, opis, uzytkownik_dod, uzytkownik_mod) "
+            "VALUES ($1::bigint, $2, $3, $4, $4) RETURNING id",
+            {idParametr(idRodzica), n, tekstLubNull(opis), pol->uzytkownik()});
+    };
+    auto wynik = wstaw();
+    if (!wynik && pol->pobierzBlad().find("tbl_kategorie_pkey") != std::string::npos) {
+        // numeracja id jest cofnięta względem danych (np. po imporcie z jawnymi numerami): naprawa i jedna ponowna próba
+        std::string bladNum;
+        if (KopiaBazy::naprawNumeracje(*pol, bladNum)) wynik = wstaw();
+    }
     if (!wynik || wynik->liczbaWierszy() != 1) {
         ustawBladBazy(pol, "Nie udało się dodać kategorii.");
         return std::nullopt;

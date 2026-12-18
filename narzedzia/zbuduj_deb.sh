@@ -48,7 +48,7 @@ done
 
 ln -s ../lib/magmass/Magmass "$PAK/usr/bin/magmass"
 install -m 644 Magmass.desktop "$PAK/usr/share/applications/magmass.desktop"
-for r in 32 128 256; do
+for r in 16 24 32 48 64 128 256; do
     [ -f "assets/ikony/app_$r.png" ] && install -D -m 644 "assets/ikony/app_$r.png" \
         "$PAK/usr/share/icons/hicolor/${r}x${r}/apps/magmass.png"
 done

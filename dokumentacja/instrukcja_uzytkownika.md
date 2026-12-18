@@ -13,6 +13,9 @@ Po lewej jest drzewo kategorii, po prawej lista elementów wybranej kategorii, n
 dziennik zdarzeń (można go ukryć: **Widok → Pokaż dziennik zdarzeń**). Panele są aktywne
 dopiero po połączeniu z bazą, która ma strukturę programu.
 
+## Kopia zapasowa bazy (menu Baza danych)
+**Baza danych → Zapisz kopię bazy danych...** zapisuje dane wszystkich tabel programu do jednego pliku `.mmkopia` (UTF-8, z sumą kontrolną); program robi to sam przez bibliotekę PostgreSQL, więc nie potrzeba `pg_dump` ani znajomości PostgreSQL. Plik nie zawiera hasła do bazy ani struktury (tabel, funkcji, widoków): tę tworzy program (**Utwórz / zaktualizuj strukturę bazy**). Zdjęcia i datasheety leżą w katalogach z Ustawień i wymagają osobnego kopiowania. **Baza danych → Przywróć bazę z kopii...** sprawdza plik (nagłówek i sumę kontrolną), pokazuje datę kopii i po potwierdzeniu **zastępuje wszystkie dane w bazie** danymi z kopii; wszystko w jednej transakcji, więc przy błędzie baza zostaje bez zmian. Przed zmianą program zapisuje kopię bezpieczeństwa obecnych danych obok wybranego pliku (`Magmass-przed-przywroceniem-....mmkopia`). Kopię można wczytać do pustej bazy na nowym komputerze; kopia z nowszej wersji programu jest odrzucana, ze starszej jest wczytywana, a struktura uzupełniana. Przy koncie bazy bez uprawnień superużytkownika konto musi być właścicielem tabel.
+
 ## Kategorie
 - **Nowa** dodaje kategorię główną, **Podkategoria** dodaje kategorię w zaznaczonej.
 - **Zmień nazwę** (F2) i **Usuń** (Delete) działają na zaznaczonej kategorii. Usunąć można
@@ -159,7 +162,7 @@ Bez OpenCV program buduje się i działa normalnie, a okno kamery informuje, że
 
 ## Współpraca z Eagle CAD 7.6 (menu Projekty)
 
-- *Program ULP dla Eagle* zapisuje `dm_bom.ulp`. Uruchomiony w edytorze schematu (File / Run ULP) otwiera okno znane z standardowego `bom.ulp` (wariant montażu, lista części lub wartości). Format *Magmass CSV* ma kolumny Reference;Value;Package;MPN;Manufacturer;Description;Qty (MPN i producent z atrybutów `MPN` i `MANUFACTURER`) i importujesz go jak każdą listę części. Skrypt nie był uruchamiany w prawdziwym Eagle 7.6 – w razie błędu podaj jego treść.
+- *Program ULP dla Eagle* zapisuje `dm_bom.ulp`. Uruchomiony w edytorze schematu (File / Run ULP) otwiera okno znane z standardowego `bom.ulp` (wariant montażu, lista części lub wartości). Format *Magmass CSV* ma kolumny Reference;Value;Package;MPN;Manufacturer;Description;Qty (MPN i producent z atrybutów `MPN` i `MANUFACTURER`) i importujesz go jak każdą listę części. Ten sam plik leży też w katalogu `narzedzia/ulp/dm_bom.ulp` (obok `karkas_trafo.ulp`), więc nie trzeba go zapisywać z programu. Skrypt został sprawdzony w Eagle.
 - *Skrypt atrybutów dla Eagle* zapisuje plik `.scr` dla wybranego projektu. Wykonany w edytorze schematu (File / Execute Script) ustawia w częściach atrybuty `DM_SYMBOL`, `DM_OBUDOWA`, `DM_STAN`, `DM_MIEJSCE`, `MPN` i `MANUFACTURER`. Wartości są zapisywane bez polskich znaków.
 
 Skrypty były sprawdzane testami na składnię i zgodność z importem, ale nie w samym Eagle. Jeśli polecenie `ATTRIBUTE` w Twojej wersji wymaga innej składni, daj znać.
@@ -402,6 +405,7 @@ Ewidencja serwisowa urządzeń, np. elementów sieci telekomunikacyjnej. Wpis to
 - Szukanie po tekście, rodzaju, statusie i zakresie dat; wpisy w trakcie i oczekujące na części mają inny kolor.
 - Pod prawym przyciskiem myszy: Edytuj, Kolejny serwis tego urządzenia (kopia z nową datą), Dołącz zdjęcie z kamery lub z pliku, Historia urządzenia, Usuń. Eksport listy do CSV.
 - **Część z magazynu**: w oknie części przycisk „Wybierz z magazynu...” wybiera element; zaznaczenie „Zdejmij ilość ze stanu” wydaje go z magazynu (wpis w historii). Brak towaru odrzuca cały zapis. Przy usunięciu części albo wpisu program pyta, czy zwrócić pobraną ilość na stan.
+- **Naklejka z kodem kreskowym**: przycisk „Naklejka z kodem...” (i prawy przycisk myszy) otwiera naklejkę dla zaznaczonego wpisu: data, urządzenie, lokalizacja, zgłoszenie i kod Code 128 o treści `MMS<numer wpisu>` (np. `MMS123`). Naklejkę można wydrukować na Zebrze (ZPL, rozmiar naklejki ustawiasz w oknie), zapisać jako PNG albo skopiować sam tekst kodu. Zeskanowanie kodu czytnikiem (np. Zebra CS6060, który wpisuje tekst jak klawiatura) **w dowolnym miejscu programu** otwiera formularz tego wpisu serwisowego; kod rozpoznawany jest po prefiksie `MMS` i cyfrach, wpisanym szybko (czytnik kończy Enterem albo krótką przerwą), więc zwykłe wpisywanie z klawiatury go nie uruchamia. Kody EAN elementów działają jak dotąd. DYMO Rhino 4200 nie łączy się z komputerem (producent podaje brak łączności z PC), więc dla niego okno podaje, co wpisać na klawiaturze drukarki: kod Code 128 (lub Code 39) o tekście `MMS<numer>` wielkimi literami. Funkcji nie sprawdzono na prawdziwej drukarce ani czytniku.
 
 ## Pola dat
 

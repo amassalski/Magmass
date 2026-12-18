@@ -1,6 +1,7 @@
 #ifndef DIALOGELEMENTU_H
 #define DIALOGELEMENTU_H
 
+#include <optional>
 #include "../Model/Element.h"
 #include "../Model/Katalog.h"
 
@@ -58,6 +59,8 @@ private:
     wxSpinCtrl* scMinimum = nullptr;
     wxTextCtrl* tcCena = nullptr;
     wxComboBox* cbWaluta = nullptr;
+    wxStaticText* stWartoscPozycji = nullptr;   ///< ilość × cena jednostkowa, przeliczana na bieżąco
+    void OdswiezWartoscPozycji();
     wxTextCtrl* tcDatasheet = nullptr;
     wxTextCtrl* tcZdjecie = nullptr;
     void WybierzZdjecie();
@@ -74,7 +77,9 @@ private:
  */
 class DialogZmianyIlosci : public wxDialog {
 public:
-    DialogZmianyIlosci(wxWindow* parent, const wxString& symbol, int aktualnaIlosc);
+    /// cena i waluta (gdy element ma cenę) służą do pokazania wartości pozycji przed i po zmianie
+    DialogZmianyIlosci(wxWindow* parent, const wxString& symbol, int aktualnaIlosc,
+                       std::optional<double> cena = std::nullopt, const wxString& waluta = wxString());
 
     /// Zmiana ilości: dodatnia = przyjęcie, ujemna = wydanie
     int Zmiana() const;
@@ -84,6 +89,8 @@ public:
 
 private:
     int aktualna_;
+    std::optional<double> cena_;
+    wxString waluta_;
     wxRadioButton* rbPrzyjecie = nullptr;
     wxRadioButton* rbWydanie = nullptr;
     wxRadioButton* rbUstaw = nullptr;

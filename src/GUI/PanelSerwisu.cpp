@@ -2,6 +2,7 @@
 #include "PanelSerwisu.h"
 
 #include "DialogProjektu.h"
+#include "DialogNaklejkiSerwisu.h"
 #include "Ikony.h"
 #include "UstawieniaOkna.h"
 #include "ZdjeciaElementow.h"
@@ -444,11 +445,12 @@ PanelSerwisu::PanelSerwisu(wxWindow* parent, LogikaSerwisu& logika, LogikaMagazy
     PomocGUI::Dodaj(bHistoria, "serwis.historia");
     wxButton* bUsun = przycisk(ID_S_USUN, TR("Usuń"));
     Ikony::DlaPrzycisku(bUsun, "usun");
+    wxButton* bNaklejka = przycisk(ID_S_NAKLEJKA, TR("Naklejka z kodem..."));
     przycisk(ID_S_EKSPORT, TR("Eksport CSV..."));
     glowny->Add(przyciski, 0, wxEXPAND | wxALL, 4);
     SetSizer(glowny);
 
-    for (wxButton* b : {bEdytuj, bDuplikuj, bKamera, bPlik, bHistoria, bUsun})
+    for (wxButton* b : {bEdytuj, bDuplikuj, bKamera, bPlik, bHistoria, bUsun, bNaklejka})
         b->Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& e) { e.Enable(Wybrany() != nullptr); });
 
     auto odswiez = [this](wxCommandEvent&) { if (!odswiezanie_) Odswiez(); };
@@ -467,6 +469,7 @@ PanelSerwisu::PanelSerwisu(wxWindow* parent, LogikaSerwisu& logika, LogikaMagazy
     Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { DodajZdjecieZKamery(); }, ID_S_KAMERA);
     Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { DodajZdjecieZPliku(); }, ID_S_PLIK);
     Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { HistoriaUrzadzenia(); }, ID_S_HISTORIA);
+    Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { Naklejka(); }, ID_S_NAKLEJKA);
     Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { Usun(); }, ID_S_USUN);
     Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { EksportujCSV(); }, ID_S_EKSPORT);
 }
@@ -634,6 +637,7 @@ void PanelSerwisu::MenuKontekstowe(long element) {
     menu.Append(ID_S_KAMERA, TR("Dołącz zdjęcie z kamery..."));
     menu.Append(ID_S_PLIK, TR("Dołącz zdjęcie z pliku..."));
     menu.Append(ID_S_HISTORIA, TR("Historia tego urządzenia"));
+    menu.Append(ID_S_NAKLEJKA, TR("Naklejka z kodem kreskowym..."));
     menu.AppendSeparator();
     menu.Append(ID_S_USUN, TR("Usuń"));
     menu.Bind(wxEVT_MENU, [this](wxCommandEvent& e) {
@@ -645,6 +649,7 @@ void PanelSerwisu::MenuKontekstowe(long element) {
             case ID_S_KAMERA: DodajZdjecieZKamery(); break;
             case ID_S_PLIK: DodajZdjecieZPliku(); break;
             case ID_S_HISTORIA: HistoriaUrzadzenia(); break;
+            case ID_S_NAKLEJKA: Naklejka(); break;
             case ID_S_USUN: Usun(); break;
             }
         });
@@ -673,6 +678,34 @@ void PanelSerwisu::Nowy() {
     Komunikat(TR("✓ Dodano wpis serwisowy: ") + TekstZUTF8(dlg.Wynik().urzadzenie));
     Odswiez();
     Wybierz(id);
+}
+
+void PanelSerwisu::Naklejka() {
+    const WpisSerwisowy* sel = Wybrany();
+    if (!sel) return;
+    auto pelny = logika_.pobierzWpis(sel->id);
+    DialogNaklejkiSerwisu dlg(this, pelny ? *pelny : *sel);
+    dlg.ShowModal();
+}
+
+bool PanelSerwisu::OtworzPoNumerze(long long id) {
+    if (!logika_.pobierzWpis(id)) {
+        wxMessageBox(wxString::Format(TR("Nie ma wpisu serwisowego nr %lld (kod z naklejki). Mógł zostać usunięty."), id),
+                     TR("Serwis"), wxOK | wxICON_WARNING, this);
+        return false;
+    }
+    // bez filtrów, żeby wpis na pewno był na liście
+    szukaj_->ChangeValue(wxEmptyString);
+    UstawFiltr("", "");
+    Wybierz(id);
+    const WpisSerwisowy* sel = Wybrany();
+    if (!sel || sel->id != id) {
+        wxMessageBox(TR("Wpis jest poza zakresem dat ustawionym w filtrach. Wyczyść filtr dat i spróbuj ponownie."),
+                     TR("Serwis"), wxOK | wxICON_INFORMATION, this);
+        return false;
+    }
+    Edytuj();
+    return true;
 }
 
 void PanelSerwisu::Edytuj() {

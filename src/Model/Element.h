@@ -22,6 +22,7 @@ struct Element {
     int iloscDostepna = 0;
     int iloscMinimalna = 0;
     std::optional<double> cena;             ///< cena jednostkowa
+    std::optional<double> wartoscPozycji;   ///< ilość × cena, liczona przez wyzwalacz bazy (brak ceny = brak wartości)
     std::string waluta = "PLN";
     std::string tagi;
     std::string tolerancja;                 ///< np. "1%"

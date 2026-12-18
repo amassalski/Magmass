@@ -1,2 +1,2 @@
-1.9.28
+1.0.0
 https://github.com/amassalski/Magmass

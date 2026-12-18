@@ -2,7 +2,9 @@
 #include "Eksport/EksportEagle.h"
 #include "Import/ImportBOM.h"
 
+#include <fstream>
 #include <iostream>
+#include <iterator>
 
 static int bledy = 0, sprawdzenia = 0;
 #define CHECK(w) do { ++sprawdzenia; if (!(w)) { ++bledy; std::cerr << "BŁĄD " << __FILE__ << ":" << __LINE__ << "  " #w "\n"; } } while (0)
@@ -37,8 +39,18 @@ int main() {
     CHECK(zawiera(ulp, "#usage") && zawiera(ulp, "SCH.allparts (P)") && zawiera(ulp, "P.attribute[\"MPN\"]"));
     CHECK(zawiera(ulp, "P.populate") && zawiera(ulp, "SCH.name") && !zawiera(ulp, "SCH.filename"));
     CHECK(zawiera(ulp, "\"Reference\", \"Value\", \"Package\", \"MPN\", \"Manufacturer\", \"Description\", \"Qty\""));
-    CHECK(!zawiera(ulp, "int2str"));
+    CHECK(!zawiera(ulp, "int2str") && !zawiera(ulp, "NumParts + "));
     for (unsigned char ch : ulp) CHECK(ch < 0x80);
+
+    // plik narzedzia/ulp/dm_bom.ulp w repozytorium jest kopia generatora (gdy test ma dostep do zrodel)
+    {
+        std::ifstream f(std::string(DM_TEST_SQL_DIR_ULP) + "/dm_bom.ulp", std::ios::binary);
+        CHECK(static_cast<bool>(f));
+        if (f) {
+            std::string tresc((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+            CHECK(tresc == ulp);
+        }
+    }
 
     // CSV z ULP jest rozpoznawany przez import listy części
     const std::string csv =
